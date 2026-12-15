@@ -6,6 +6,7 @@ Math and physics world models for Dynamical Motif Systems Theory (DMST) and Rela
 
 - **`DMST_WM/`** — Science and mathematics world model in WMFS format (definitions, observations, and hypotheses).
 - **`Physics_WM/`** — World model tracking the RCD action and discrete gravity/matter derivations.
+- **`papers/rcd-v0.1.md`** — Spacetime definition and empirical testbench for Relational Causal Density (`RCD v0.1`), with reproducible benchmarks in [`scripts/rcd_v0_1/`](scripts/rcd_v0_1/README.md).
 - **`RCD_SPEC.md`** — Working specification and derivation notes for Relational Causal Density.
 - **`DERIVATION_TARGETS.md`** — Target derivations and falsification criteria.
 - **`scripts/`**, **`sim/`** — Numerical simulations and verification scripts for RCD models (`rcd_v3`, `rcd_v4`, etc.).
