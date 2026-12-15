@@ -6,6 +6,7 @@ Math and physics world models for Dynamical Motif Systems Theory (DMST) and Rela
 
 - **`DMST_WM/`** — Science and mathematics world model in WMFS format (definitions, observations, and hypotheses).
 - **`Physics_WM/`** — World model tracking the RCD action and discrete gravity/matter derivations.
+- **`papers/hasse-resolvent-qg-matter.md`** — Application of the `RCD v0.2` Hasse resolvent to Quantum Gravity and Matter: 3+1D Bekenstein–Hawking horizon area law, Sakharov/Jacobson induced gravity, localized Newtonian backreaction, Spin-1 $U(1)$ emergent Maxwell action, Spin-1/2 Dirac fermions & CAR vacuum, and scale-stable 3+1D spectral selection ([`scripts/hasse_qg_matter/`](scripts/hasse_qg_matter/README.md)).
 - **`papers/rcd-v0.2.md`** — Directed causal-set definition of `RCD v0.2`: manifold selection, Einstein–Hilbert ($-\alpha R$) and vacuum Weyl ($+\beta C^2$) curvature signatures, Gibbons–Solodukhin analytical derivation, and smeared 4D Benincasa–Dowker benchmarks ([`scripts/rcd_v0_2/`](scripts/rcd_v0_2/README.md)).
 - **`papers/rcd-v0.1.md`** — Spacetime definition and empirical testbench for Relational Causal Density (`RCD v0.1`), with reproducible benchmarks in [`scripts/rcd_v0_1/`](scripts/rcd_v0_1/README.md).
 - **`RCD_SPEC.md`** — Working specification and derivation notes for Relational Causal Density.
