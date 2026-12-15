@@ -18,6 +18,18 @@ In [`RCD v0.2`](rcd-v0.2.md), a cutoff-free resolvent on the Hasse diagram $L$ o
 5. **Spin-1/2 Dirac Fermions & Pauli-Exclusive CAR Vacuum (1+1D & 3+1D):** in 1+1D, null-boundary Hasse chiral derivatives recover both $J_0(m\tau)$ ($r = +0.9899$) and $\frac{t\mp x}{\tau}J_1(m\tau)$ ($r = +0.728, +0.781$; zero-parameter slopes $+1.020, +1.142$). In 3+1D, 4-component Dirac spinors ($4N$ DOFs) yield an exact Hermitian CAR kernel (`0.00e+00`), Pauli projector ($\|P_+^2 - P_+\|_\infty = 7.77\times 10^{-16}$), pure-state $S_{\text{ferm}}(\text{full}) = 0.000000$, exact 3+1D horizon complement symmetry (`6.39e-14`), and horizon area scaling $\alpha_{\text{Area}} = +0.811$.
 6. **Scale-Stable 3+1D Spectral Peak & Flux-Conserving KR-3/KR-4 Suppression:** the bare SJ norm $\lambda_{\max}(W_{\text{SJ}})$ peaks strictly at 3+1D across $N = 120\text{–}420$, while switching to the flux-conserving `RCD v0.2` operator $A = D_{\text{out}}^{-1/2} L D_{\text{in}}^{-1/2}$ eliminates both KR-3 and KR-4 dense-layer blowups (`3+1D = 0.1131` > `KR-4 = 0.0731` > `KR-3 = 0.0000`).
 
+### Novel Contributions vs. Reused Causal Set QFT Foundations
+
+| Component | Status | Attribution / Scope |
+|---|---|---|
+| Scalar Hasse retarded propagator $G_R = a_4 L(I - b_4 a_4 L)^{-1}$ | **Existing (reused)** | Johnston (2009) |
+| Sorkin–Johnston (SJ) scalar vacuum $W_{\text{SJ}} = \operatorname{Pos}(i\Delta)$, horizon area law, $V_4^{-1/2}$ scaling | **Existing (reproduced in 3+1D)** | Sorkin (2011), Afshordi–Aslanbeigi–Sorkin (2012), Surya–Sorkin–Yazdi |
+| $U(1)$ / non-Abelian $SU(2)$ link-holonomy Hasse resolvent + commutator $\alpha^4$ Yang–Mills response | **Novel (finite-$N$)** | New construction & 3+1D numerical verification |
+| 3+1D 4-component Dirac CAR vacuum coupled to $SU(2)$ link holonomies + exact chiral symmetry without lattice doublers | **Novel (finite-$N$)** | Extends 1+1D causal-set Dirac constructions to 3+1D gauge-coupled CAR vacua |
+| Exact finite-$N$ resolvent variation (Theorem 1) & discrete non-Abelian Noether conservation $(D^*J)_i^a = 0$ (Theorem 2) | **Novel (machine-checked)** | Proved in Lean 4 with zero axioms ([`HasseResolventTheorems.lean`](../scripts/hasse_qg_matter/HasseResolventTheorems.lean)) |
+| Intrinsic 3+1D peak of $\lambda_{\max}(W_{\text{SJ}})$ + Parallel Tempering sparse-$h=3$ loophole sealed by `RCD v0.2` | **Novel (computational)** | Directly links SJ spectral selection to `RCD v0.2` deep-interval filtering |
+| Nonlinear Einstein–Bach–Yang–Mills–Dirac continuum limit (§5.3) | **Heuristic / Open** | Continuum convergence of gauge-coupled curved 3+1D Hasse resolvents is not yet proved |
+
 ---
 
 ## 1. Multi-Scale Coarse-Graining Architecture: QM at Mesoscopic Scale, Gravity at Macroscopic Scale
@@ -161,7 +173,7 @@ $$(D_\mu^* J^\mu)_i^a \;\equiv\; \sum_{j:\,i\to j} J_{ij}^a \;-\; \sum_{k:\,k\to
 
 Verified numerically on 3+1D $SU(2)$ causal sets ($N = 90$): against a nonzero physical current ($\text{RMS}\,\|J_{ij}\| = 3.39\times 10^{-2}$), $\max_{i,a}|(D^* J)_i^a| = 5.11\times 10^{-16}$ (relative error $3.38\times 10^{-15}$, exact machine precision).
 
-### 5.3 Theorem 3 (Coupled Nonlinear Einstein–Bach–Yang–Mills–Dirac Continuum Limit, $\rho \to \infty$)
+### 5.3 Heuristic Continuum Argument ($\rho \to \infty$, Open)
 Let $\Gamma_{\text{total}}[g, A, \psi] = \Gamma_{\text{SJ}}^{\text{boson}}[g, A] + \Gamma_{\text{CAR}}^{\text{Dirac}}[g, A] + \Gamma_{\text{RCD}}[g]$. By Johnston's continuum theorem ($G_R^{(U)} \to (D_\mu D^\mu - m^2)^{-1}$ and $S_R^{(U)} \to (i\not{D} - m)^{-1}$ as $\rho \to \infty$), combined with discrete diffeomorphism invariance (relabeling invariance), exact local $SU(N_c)$ invariance (Theorem 2), and the 3+1D Seeley–DeWitt heat-kernel expansion:
 
 $$\Gamma_{\text{eff}}[g, A] \;=\; \int d^4x \sqrt{-g}\,\Big[ c_0 \Lambda_{\text{UV}}^4 \;+\; c_1 \Lambda_{\text{UV}}^2 R \;+\; c_2 \ln(\Lambda_{\text{UV}}/m)\big(\alpha_W C_{\mu\nu\rho\sigma}^2 - \beta_{\text{YM}}\operatorname{Tr}(F_{\mu\nu}F^{\mu\nu})\big) + O(\Lambda_{\text{UV}}^{-2}) \Big].$$
