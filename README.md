@@ -14,6 +14,7 @@ Math and physics world models for Dynamical Motif Systems Theory (DMST) and Rela
 
 ## Contents
 
+- **`lean_goals/`** — Machine-checked **Lean 4 Verification Goals** (14 open zero-Mathlib targets across **Physics** [`RCD v0.2`, causal sets, discrete gauge/QFT] and **Math** [Differential Geometry × Positive Geometry × Dynamical Systems]), verified by `python3 lean_goals/check_goals.py` ([`lean_goals/README.md`](lean_goals/README.md)).
 - **`DMST_WM/`** — Science and mathematics world model in WMFS format (definitions, observations, and hypotheses).
 - **`Physics_WM/`** — World model tracking the RCD action and discrete gravity/matter derivations.
 - **`RCD_SPEC.md`** — Working specification and derivation notes for Relational Causal Density.
