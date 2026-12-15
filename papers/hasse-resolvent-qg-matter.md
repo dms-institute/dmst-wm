@@ -1,7 +1,7 @@
 # Quantum Gravity and Matter Fields from the RCD Hasse Resolvent: Horizon Area Law, Induced Gravity, Emergent Maxwell/Dirac Fields, and Spectral 3+1D Selection
 
 **Author:** David Soussana — Dynamical Motif Systems Institute ([dmsinstitute.org](https://dmsinstitute.org))  
-**Status:** Working Preprint Draft (2026-12-15) · Repository: [`DMSI/dmst-wm`](https://git.dmsinstitute.org/DMSI/dmst-wm) (GitHub mirror: [`dms-institute/dmst-wm`](https://github.com/dms-institute/dmst-wm))  
+**Status:** Exploratory Finite-$N$ Working Note (2026-12-15; kept strictly separate from the core [`papers/rcd-v0.2.md`](rcd-v0.2.md) benchmark paper) · Repository: [`DMSI/dmst-wm`](https://git.dmsinstitute.org/DMSI/dmst-wm) (GitHub mirror: [`dms-institute/dmst-wm`](https://github.com/dms-institute/dmst-wm))  
 **Builds on:** [`papers/rcd-v0.1.md`](rcd-v0.1.md), [`papers/rcd-v0.2.md`](rcd-v0.2.md) (uses the `RCD v0.2` Hasse resolvent without modifying the RCD definition)
 **Formal World Models:** `DMST_WM/`, `Physics_WM/` (machine-checked under WMFS; `ACCEPTED`)
 
@@ -194,12 +194,11 @@ In a discrete causal set, Poisson fluctuations $\Delta N \sim \sqrt{N}$ in the 4
 ### 5.6 Lean 4 Zero-Axiom Mechanization (Pure Constructive Kernel)
 All four core finite-$N$ algebraic theorems—`resolvent_eq_one_add_mul` ($R = I + b G_R$), `resolvent_variation_exact` (Theorem 1: exact non-perturbative $G_R' - G_R = (I + b G_R')(a\,\delta L)(I + b G_R)$), `resolvent_gauge_covariance` ($G_R' = U G_R U^{-1}$ under local $U(1)$ / $SU(N_c)$ gauge transformations), and `discrete_noether_conservation` (Theorem 2: $\forall\theta,\,\delta_\theta\Gamma = 0 \implies \forall v,\,(D^* J)_v = 0$)—are machine-checked in [`scripts/hasse_qg_matter/HasseResolventTheorems.lean`](../scripts/hasse_qg_matter/HasseResolventTheorems.lean) under Lean 4.33.0 with **zero `sorry` and zero axioms** (`does not depend on any axioms` via `#print axioms`).
 
-### 5.7 Quantitative Experimental Falsification Bounds (Real DESI DR2 + Planck 2018 Confrontation)
-1. **Everpresent-$\Lambda$ dark-energy confrontation with DESI DR2 Table IV BAO (13 pts + $r_{M,H}$) + Planck 2018 CMB ([`everpresent_lambda_desi.py`](../scripts/hasse_qg_matter/everpresent_lambda_desi.py)):** Reproducing the baseline fit (Flat $\Lambda$CDM $\chi^2 = 14.83$ vs. CPL $w_0 = -0.732, w_a = -0.845$ at $\chi^2 = 8.61$, $\Delta\chi^2 = -6.22$) and simulating 2,000 conditioned Brownian-bridge realizations of Sorkin Model 1 per $\alpha_{\text{EP}}$ yields a sharp, falsifiable observational constraint:
-   - **Single uncancelled bosonic SJ field falsified at $>5\sigma$ (continuum-robust):** Measuring $\alpha_{\text{EP}}(\rho)$ across $\rho \in \{318, 545, 864\}$ ([`soft_susy_alpha_ep.py`](../scripts/hasse_qg_matter/soft_susy_alpha_ep.py)) shows it locks onto a UV-finite continuum plateau $\alpha_{\text{EP}}^{\text{SJ}} \approx 3.31$ (`3.319 -> 3.313` from $N = 240 \to 380$), proving the $>5\sigma$ DESI DR2 + Planck falsification of a single uncancelled scalar (`0.0%` beat $\Lambda$CDM; `min Δχ² = +33.3`, `med Δχ² = +19,539` at $\alpha_{\text{EP}} = 0.152$) is not a finite-$N$ artifact. Pure zero-mean Hubble-correlated Model 2 is likewise ruled out (`min Δχ² > +62`).
-   - **Shared-resolvent soft-SUSY resolution (requires geometric RCD/BD gravity):** Naive subtraction of boson $W_{\text{SJ}}$ and least-squares Dirac $K_{\text{CAR}}$ correlates only at `r = +0.688` (`1.38×` suppression, [`chiral_bf_cancellation.py`](../scripts/hasse_qg_matter/chiral_bf_cancellation.py)), whereas softly-broken SUSY partner fields sharing the **exact same Hasse resolvent** $G_R(L; m)$ correlate at **`r = +1.000000`** (`+0.999994` even at $m_F = 4 m_B$) and suppress vacuum fluctuations $\sigma(\Delta\Gamma)$ by **`211.5×` to `34,656×`**. In pure matter-only induced gravity, $d(\Delta\Gamma)/dR$ cancels in lockstep ($\alpha_{\text{EP}} \approx 5.8$, still ruled out); **however**, in our full **geometric RCD/BD + matter** theory (where geometric $1/G_{\text{RCD}}$ anchors Newton's constant), shared-resolvent soft-SUSY cancellation drops $\alpha_{\text{EP}}^{\text{eff}}$ directly from `4.53` down to **`0.021` ($m_F = 4 m_B$), `0.0039` ($m_F = 2 m_B$), and `0.00072` ($m_F = 1.25 m_B$)**—squarely inside the DESI DR2 surviving window ($\alpha_{\text{EP}}^{\text{eff}} \le 0.015$, where 6%–20% of realizations beat $\Lambda$CDM on DESI DR2 BAO, best $\Delta\chi^2_{\text{BAO}} = -4.13$ to $-5.91$).
-2. **Bach-tensor / Weyl $C^2$ correction ($\alpha_B B_{\mu\nu}$):** Suppressed by $(l_{\text{Pl}}/L_{\text{curv}})^2 \ln(M_{\text{Pl}}/m) \sim 10^{-77}$ at LIGO binary black holes (passing all current strong-field GR tests), rising to $\sim 4\times 10^{-11}$ at GUT-scale inflation ($H_{\text{inf}} \sim 10^{13}$ GeV).
-3. **UV coarse-graining decoherence floor & Born-rule fork:** Tracing out microscopic causal events generates $s_0 \approx 0.19\text{–}0.26$ nats per decimated Planckian event (Part 10 RG decimation test). On any fixed causal set $L$, linear $W_{\text{SJ}}$ and the orthogonal Dirac projector $P_+$ obey the exact Born rule ($I_3 = 0$); for dynamical superpositions differing in macroscopic causal geometry ($\Delta A_{\text{RCD}} \neq 0$), a strictly unitary Lorentzian path integral ($\theta \to 0^+$) preserves Born's rule identically while accelerating decoherence, whereas a physical Picard–Lefschetz branch weight ($\beta_{\text{eff}} = \beta\sin\theta > 0$) tilts macroscopic branch ratios by $\exp(2\beta_{\text{eff}}\Delta A_{\text{RCD}})$ (unobservable by $< 10^{-38}$ in lab QM).
+### 5.7 Open Limitations (Finite-$N$ Scope)
+All numerical results in this note are finite-$N$ ($N \approx 50\text{–}450$) discrete causal-set experiments on fixed boxes, without a proven UV renormalization scheme, continuum Lorentz-invariant regulator, or self-consistent cosmological backreaction. Accordingly:
+1. **No observational cosmology or SUSY claims:** Earlier draft comparisons against DESI DR2 / Planck 2018 BAO data and "shared-resolvent soft-SUSY" cancellation have been removed. Subtracting two fields constructed from the exact same discrete resolvent $G_R(L; m)$ on the same sprinkling reduces sample-to-sample variance by construction (paired Monte Carlo variance reduction) and should not be interpreted as a physical derivation of supersymmetric dark-energy cancellation.
+2. **Continuum limit & large-$N$ scaling:** Establishing whether the finite-$N$ horizon area scaling, induced-gravity slopes, and interior 2-point correlators converge to continuum QFT/GR behavior requires $N \sim 10^3\text{–}10^4$ scaling and analytic renormalization.
+3. **Separation from `RCD v0.2`:** The core geometric causal-set benchmark ([`papers/rcd-v0.2.md`](rcd-v0.2.md)) stands independently of the exploratory QFT/matter extensions in this note.
 
 ---
 
@@ -214,13 +213,6 @@ python3 scripts/hasse_qg_matter/hasse_qg_benchmark.py
 
 # 3+1D spin-2 graviton dispersion, helicity-2 isotropy & GHY 1/2 universality test
 python3 scripts/hasse_qg_matter/graviton_spin2_test.py
-
-# Real DESI DR2 Table IV BAO + Planck 2018 CMB confrontation of Everpresent-Lambda
-python3 scripts/hasse_qg_matter/everpresent_lambda_desi.py
-
-# 3+1D chiral symmetry, zero fermion doublers, & shared-resolvent soft-SUSY DESI resolution
-python3 scripts/hasse_qg_matter/chiral_bf_cancellation.py
-python3 scripts/hasse_qg_matter/soft_susy_alpha_ep.py
 
 # Zero-axiom Lean 4 mechanization of Theorems 1 & 2 + local non-Abelian gauge covariance
 lean scripts/hasse_qg_matter/HasseResolventTheorems.lean
