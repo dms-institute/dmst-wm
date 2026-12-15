@@ -1,7 +1,7 @@
 # Relational Causal Density v0.2 on Directed Causal Sets: Manifold Selection, Einstein–Hilbert and Weyl Curvature Signatures, and Benincasa–Dowker Benchmarks
 
-**Status:** Working Preprint Draft (`v0.2`, 2026-12-15) — Dynamical Motif Systems Institute ([dmsinstitute.org](https://dmsinstitute.org))  
-**Repository:** [`DMSI/dmst-wm`](https://git.dmsinstitute.org/DMSI/dmst-wm) (GitHub mirror: [`dms-institute/dmst-wm`](https://github.com/dms-institute/dmst-wm))  
+**Author:** David Soussana — Dynamical Motif Systems Institute ([dmsinstitute.org](https://dmsinstitute.org))  
+**Status:** Working Preprint Draft (`v0.2`, 2026-12-15) · Repository: [`DMSI/dmst-wm`](https://git.dmsinstitute.org/DMSI/dmst-wm) (GitHub mirror: [`dms-institute/dmst-wm`](https://github.com/dms-institute/dmst-wm))  
 **Formal World Models:** `DMST_WM/`, `Physics_WM/` (machine-checked under WMFS; `ACCEPTED`)
 
 ---
