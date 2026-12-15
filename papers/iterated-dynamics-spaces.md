@@ -2,8 +2,8 @@
 
 **Author:** David Soussana — Dynamical Motif Systems Institute ([dmsinstitute.org](https://dmsinstitute.org))  
 **Status:** Core DMST Formalization (2026-12-15) · Repository: [`DMSI/dmst-wm`](https://git.dmsinstitute.org/DMSI/dmst-wm) (GitHub mirror: [`dms-institute/dmst-wm`](https://github.com/dms-institute/dmst-wm))  
-**Lean 4 Verification:** [`scripts/iterated_dynamics/IteratedDynamicsSpace.lean`](../scripts/iterated_dynamics/IteratedDynamicsSpace.lean) (13 core theorems) and [`scripts/iterated_dynamics/D1QuantumPatterns.lean`](../scripts/iterated_dynamics/D1QuantumPatterns.lean) (6 finite quantum-$D^1$ algebraic theorems; both pure Lean 4 core, zero `sorry`, zero custom axioms)  
-**Executable Reference:** [`scripts/iterated_dynamics/iterated_dynamics_demo.py`](../scripts/iterated_dynamics/iterated_dynamics_demo.py), [`scripts/iterated_dynamics/d1_quantum_patterns_demo.py`](../scripts/iterated_dynamics/d1_quantum_patterns_demo.py)  
+**Lean 4 Verification:** [`scripts/iterated_dynamics/IteratedDynamicsSpace.lean`](../scripts/iterated_dynamics/IteratedDynamicsSpace.lean) (13 core theorems), [`scripts/iterated_dynamics/D1QuantumPatterns.lean`](../scripts/iterated_dynamics/D1QuantumPatterns.lean) (6 finite quantum-$D^1$ theorems), and [`scripts/iterated_dynamics/PositiveGeometryQuotient.lean`](../scripts/iterated_dynamics/PositiveGeometryQuotient.lean) (8 positive-geometry / Amplituhedron quotient theorems; all pure Lean 4 core, zero `sorry`, zero custom axioms)  
+**Executable Reference:** [`scripts/iterated_dynamics/iterated_dynamics_demo.py`](../scripts/iterated_dynamics/iterated_dynamics_demo.py), [`scripts/iterated_dynamics/d1_quantum_patterns_demo.py`](../scripts/iterated_dynamics/d1_quantum_patterns_demo.py), [`scripts/iterated_dynamics/positive_geometry_quotient_demo.py`](../scripts/iterated_dynamics/positive_geometry_quotient_demo.py)  
 **Related DMST Definitions:** `DMST_WM/definitions/dmst.jsonl` (`d_spaces`, `iterated_dynamics_space`, `goal`, `relational_operator`, `loop_removal`), [`papers/rcd-v0.2-definition.md`](rcd-v0.2-definition.md)
 
 ---
@@ -124,23 +124,77 @@ Running [`scripts/iterated_dynamics/d1_quantum_patterns_demo.py`](../scripts/ite
 
 ---
 
-## 6. Honest Open Problems
+## 6. Application: Fake Paths, Total Positivity (`Gr_>=0`), and the Tree Amplituhedron
 
-1. **Approximate ($\varepsilon$-) bisimulation & rate–distortion trade-off:** Exact bisimulation eliminates phantom shortcuts completely (`0` error), whereas real agents and coarse-grained physical systems use lossy abstractions. Formalizing the quantitative trade-off between motif description length $\log_2 |M|$ and bounded phantom-shortcut rate / Wasserstein lifting error remains open.
-2. **Coupling `RCD v0.2` to motif promotion:** Theorem 5 characterizes *when* a motif promotion preserves $D^1$/$D^2$ dynamics; it does *not* prove that maximizing `RCD v0.2` automatically selects bisimilar partitions. Testing when RCD-optimal partitions approximate coarsest bisimulations is an open empirical and mathematical question.
-3. **Why complex $D^1$ amplitudes and the $L^2$ Born rule:** Section 5 proves that non-positive $D^1$ phases are *necessary* for Bell–CHSH violation (`Q4`) and that Plücker minors govern purity loss (`Q3`), but deriving *why* physical $D^1$ amplitudes carry complex $U(1)$ phases with quadratic probability weights—rather than postulating them—remains open.
-4. **Continuum limit as iterated jet/path bundles:** Relating discrete $D^0, D^1, D^2$ towers to smooth path spaces $PM$, tangent/jet bundles $TM, TTM$, and diffeomorphism-invariant field theories remains a separate analytical problem.
+Postnikov's positive Grassmannian $\mathrm{Gr}_{\ge 0}(k, n)$—the direct building block of the tree Amplituhedron $\mathcal{A}_{n,k,m}$ via $Y = C Z$—is parameterized by boundary $D^1$ path-sum matrices $M_G(i, j) = \sum_{\gamma \in D^1(s_i, t_j)} \prod_{e \in \gamma} w_G(e)$ on weighted planar DAGs $G$. Applying an acyclic motif promotion (vertex partition) $\pi : G \to H = G/\pi$ with inherited positive weights $w_H(a \to b) = \sum_{u \in a, v \in b} w_G(u \to v)$ (preserving boundary sources $S$ and sinks $T$ as singletons) yields an exact geometric link between **fake (phantom) $D^1$ paths** and **Positive Geometry**.
+
+### 6.1 Exact Four-Phase Classification & Positivity-Preservation Criterion
+
+**Theorem (Universal Positivity Preservation under Acyclic Motif Promotion).** Let $G$ be a finite planar DAG with ordered boundary sources $S$ and sinks $T$, and let $\pi : G \to H = G/\pi$ be any acyclic motif promotion keeping $S$ and $T$ distinct. Then the weight-inheriting quotient boundary matrix $M_H(w_G)$ is totally non-negative ($C_H \in \mathrm{Gr}_{\ge 0}(k, n)$, hence $Y_H = C_H Z \in \mathcal{A}_{n,k,m}$ for all totally positive external kinematics $Z$) **for every strictly positive edge weighting $w_G > 0$** **if and only if** $H$ contains **no odd-permutation vertex-disjoint $r$-tuple of $D^1$ boundary paths** ($2 \le r \le k$).
+
+*Proof sketch (why correlated inherited weights $w_H(w_G)$ cannot rescue a crossing):*
+- ($\Leftarrow$) By the Lindström–Gessel–Viennot (LGV) lemma, every $r \times r$ minor of $M_H$ is a positive sum of weights of vertex-disjoint $r$-tuples when no odd-permutation tuple exists, so all minors remain $\ge 0$ for all $w_G > 0$.
+- ($\Rightarrow$) If $H$ contains an odd-permutation vertex-disjoint $r$-tuple $(p_1, \dots, p_r)$ from $I$ to $J$ ($\operatorname{sgn}\sigma = -1$), its edges $F = \bigcup_t E(p_t)$ are pairwise disjoint simple paths in $H$. Picking one concrete preimage edge $\tilde{e} \in E(G)$ for each $e \in F$ (automatically distinct in $G$), setting $w_G(\tilde{e}) = 1$ and $w_G(e') = \varepsilon > 0$ on all other edges of $G$ gives $M_H[I, J](w_G(\varepsilon)) = P_\sigma + O(\varepsilon)$, so $\det M_H[I, J] = -1 + O(\varepsilon) < 0$ (exiting $\mathrm{Gr}_{\ge 0}$). For $k = 2$, Cauchy–Binet on the cyclic Amplituhedron bracket gives $\langle Y_H, Z_0, Z_1 \rangle = -\langle 0, 1, 2+a, 2+b \rangle + O(\varepsilon) < 0$, ejecting $Y_H = C_H Z$ from $\mathcal{A}_{n,2,2}$ for **every** totally positive $Z$.
+
+Every acyclic motif promotion of a planar Postnikov DAG falls into one of **four geometric phases**:
+
+1. **Phase I (Exact weighted bisimulation, 0 fake paths):** $A_G P = P A_H \implies M_H = M_G$ identically (`PG1`), preserving the exact point $Y$, positroid cell, and canonical form $\Omega(Y)$.
+2. **Phase II (Non-crossing, non-pinching lossy promotion):** Non-crossing fake paths exist and move $Y$, but all Plücker minors remain strictly $> 0$ (stays in the top cell of $\mathrm{Gr}_+(k, n)$ and $\mathcal{A}_{n,k,2}$).
+3. **Phase III (Non-crossing bottleneck pinch):** Zero crossing fake paths (total positivity preserved), but pinching a vertex-disjoint path pair collapses specific Plücker minors to **exact `0`** (`PG2`), projecting $Y$ onto a **lower-dimensional positroid boundary face** of the Amplituhedron.
+4. **Phase IV (Crossing fake paths):** Creates an odd-permutation vertex-disjoint path tuple, flipping a Plücker minor to $-1 + O(\varepsilon) < 0$ (`PG4`) and ejecting $Y = C_H Z$ from $\mathcal{A}_{n,2,2}$ for every totally positive $Z$ (`PG6`, `PG7`).
+
+**Non-planar corollary (strictly sharper than planarity):** Because the exact criterion is absence of odd-permutation *boundary* path tuples rather than graph planarity, a motif promotion can produce a **strictly non-planar quotient $H$** (e.g., containing a Kuratowski $K_{3,3}$ subgraph shielded on a single-source branch) that still stays $100\%$ inside $\mathrm{Gr}_{\ge 0}$ and $\mathcal{A}_{n,k,2}$ for all $w_G > 0$.
+
+**Contrast with Amplituhedron spurious poles:** In BCFW triangulations of positive geometries, spurious internal boundaries ("fake poles") appear in oppositely-oriented pairs and **cancel identically** in the canonical-form sum (`PG5`). By contrast, crossing fake paths in a lossy motif promotion have **no canceling partner**—they inject an unmatched negative term into the LGV Plücker minor (`PG3`, `PG4`), violating total positivity.
+
+### 6.2 Machine-Checked Lean 4 Theorems (`PositiveGeometryQuotient.lean`)
+
+All 8 theorems verify in [`scripts/iterated_dynamics/PositiveGeometryQuotient.lean`](../scripts/iterated_dynamics/PositiveGeometryQuotient.lean) under Lean 4.33.0 with **zero `sorry`, zero custom axioms, and zero `Classical.choice`**:
+
+| Theorem | Lean Identifier | Exact Statement |
+|---|---|---|
+| **PG1. Bisimulation Invariance** | `PG1_bisimulation_preserves_power`, `PG1_bisimulation_preserves_resolvent` *(0 axioms)* | $A_G P = P A_H \implies A_G^k P = P A_H^k$ and $G_R(G) P = P G_R(H)$, preserving $M_H = M_G$ identically. |
+| **PG2. Phase III Pinch** | `PG2_pinch_collapses_plucker_zero` | Rank-1 bottleneck factorization $M(i,j) = u_i v_j$ forces $\det M = 0$ identically. |
+| **PG3. Fake-Path Perturbation** | `PG3_fake_path_plucker_perturbation` | Exact expansion of $\det(M_G + D)$ isolating the negative crossing terms $-(b d_{21} + d_{12} c + d_{12} d_{21})$. |
+| **PG4. Crossing Witness $< 0$** | `PG4_crossing_witness_negative_minor` | Any crossing witness with $0 \le m_{00}, m_{11} \le e < S \le m_{01}, m_{10}$ satisfies $\det M_H < 0$ strictly. |
+| **PG5. Spurious Pole Cancellation** | `PG5_spurious_pole_cancels_exact` | Cleared-denominator triangulation identity $(x-b)(m-a) + (x-a)(b-m) = (x-m)(b-a)$ cancelling the internal pole $(x-m)$. |
+| **PG6. Concrete $\mathcal{A}_{5,2,2}$ Ejection** | `PG6_crossing_ejects_amplituhedron_A522` *(0 axioms)* | Exact integer $4\times 4$ determinant check: the crossing witness yields $\langle Y, Z_0, Z_1 \rangle = -12 < 0$. |
+| **PG7. Universal $\mathcal{A}_{5,2,2}$ Ejection** | `PG7_cauchy_binet_general_ejection` | By Cauchy–Binet, for **any** totally positive external brackets $B_{01}, B_{02}, B_{12} > 0$, a dominant negative minor $\det_{01} \le -S$ forces $\langle Y, Z_0, Z_1 \rangle < 0$. |
+
+### 6.3 Exact-Rational Computational Verification (`positive_geometry_quotient_demo.py`)
+
+Running [`scripts/iterated_dynamics/positive_geometry_quotient_demo.py`](../scripts/iterated_dynamics/positive_geometry_quotient_demo.py) verifies all results in exact `fractions.Fraction` arithmetic:
+1. **Four-phase classification on 14-vertex $\mathrm{Gr}_+(2,5) \to \mathcal{A}_{5,2,2}$:** Phase I weighted bisimulation gives exact `0` difference in $M$; among the 17 acyclic internal merges, `2` are Phase II (interior), `4` are Phase III (exact `0` minor boundary pinch), and `11` are Phase IV (`11/11` hit $\det \approx -1$ and eject $Y$ from $\mathcal{A}_{5,2,2}$ with sign flips dropping $2 \to 1$).
+2. **Stress test across 12 planar networks ($\mathrm{Gr}_+(2,5)$, $\mathrm{Gr}_+(2,6)$, $\mathrm{Gr}_+(3,6)$, single & multi-vertex simultaneous merges):** `261 / 261 (100.0%)` exact IFF theorem match, and `156 / 156 (100.0%)` constructive $\varepsilon$-witnesses hitting $\det \approx -1$.
+3. **Non-planar $K_{3,3}$ corollary:** Explicit 25-vertex planar DAG whose quotient $H$ contains all `9/9` edges of $K_{3,3}$ (strictly non-planar by Kuratowski) yet has `0` odd LGV boundary tuples and stays in $\mathrm{Gr}_{\ge 0}(2,5)$ and $\mathcal{A}_{5,2,2}$ on `50/50` random positive weightings.
+4. **Honest negative check on `RCD v0.2`:** Across the `261` promotions, the sign of $\Delta \mathrm{RCD}_{\text{v0.2}}$ correlates with crossing merges at `76.2%` (`70` non-crossing with $\Delta\mathrm{RCD}<0$, `35` with $\ge 0$; `27` crossing with $<0$, `129` with $\ge 0$)—confirming `RCD v0.2` is **not** an exact positivity separator.
+
+### 6.4 Explicit Scope Boundary (No Overclaims)
+
+- **Combinatorial & kinematic scope:** The theorems above prove an exact correspondence between acyclic DAG quotients and Postnikov total positivity / tree Amplituhedron membership. We do **not** claim to derive physical $\mathcal{N}=4$ SYM scattering amplitudes from DMST, nor that `RCD v0.2` alone detects positivity violations.
 
 ---
 
-## 7. Reproducibility
+## 7. Honest Open Problems
+
+1. **Approximate ($\varepsilon$-) bisimulation & rate–distortion trade-off:** Exact bisimulation eliminates phantom shortcuts completely (`0` error), whereas real agents and coarse-grained physical systems use lossy abstractions. Formalizing the quantitative trade-off between motif description length $\log_2 |M|$ and bounded phantom-shortcut rate / Wasserstein lifting error remains open.
+2. **Coupling `RCD v0.2` to motif promotion:** Theorem 5 characterizes *when* a motif promotion preserves $D^1$/$D^2$ dynamics, and §6.3 shows $\Delta\mathrm{RCD}_{\text{v0.2}}$ alone is only a `76.2%` heuristic for non-crossing promotions. Characterizing which graph-theoretic objectives select near-bisimilar or positivity-preserving partitions remains open.
+3. **Why complex $D^1$ amplitudes and the $L^2$ Born rule:** Section 5 proves that non-positive $D^1$ phases are *necessary* for Bell–CHSH violation (`Q4`) and that Plücker minors govern purity loss (`Q3`), but deriving *why* physical $D^1$ amplitudes carry complex $U(1)$ phases with quadratic probability weights—rather than postulating them—remains open.
+4. **Full graph-level Lean 4 formalization of LGV:** Section 6 machine-checks the algebraic core (`PG1`–`PG7`) in pure Lean 4 core and verifies the full combinatorial LGV equivalence across `261` exact-rational networks; formalizing the full general-$k$ LGV sign-reversing involution directly inside Lean 4 remains a clean standalone goal.
+5. **Continuum limit as iterated jet/path bundles:** Relating discrete $D^0, D^1, D^2$ towers to smooth path spaces $PM$, tangent/jet bundles $TM, TTM$, and diffeomorphism-invariant field theories remains a separate analytical problem.
+
+---
+
+## 8. Reproducibility
 
 ```bash
-# Machine-check all 13 core theorems + 6 quantum-D^1 theorems in Lean 4 (zero sorry, zero custom axioms)
+# Machine-check all 27 Lean 4 theorems (13 core + 6 quantum-D^1 + 8 positive-geometry; zero sorry, zero custom axioms)
 lean scripts/iterated_dynamics/IteratedDynamicsSpace.lean
 lean scripts/iterated_dynamics/D1QuantumPatterns.lean
+lean scripts/iterated_dynamics/PositiveGeometryQuotient.lean
 
-# Run concrete finite verification & bisimulation / quantum-D^1 demos
+# Run finite verification suites (bisimulation, quantum-D^1, and Positive Geometry / Amplituhedron quotients)
 python3 scripts/iterated_dynamics/iterated_dynamics_demo.py
 python3 scripts/iterated_dynamics/d1_quantum_patterns_demo.py
+python3 scripts/iterated_dynamics/positive_geometry_quotient_demo.py
 ```
