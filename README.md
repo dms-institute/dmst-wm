@@ -17,7 +17,7 @@ Math and physics world models for Dynamical Motif Systems Theory (DMST) and Rela
 
 ## Checking the world models
 
-Use the reference WMFS checker from [`world-model`](https://github.com/dmsinstitute/world-model):
+Use the reference WMFS checker from [`world-model`](https://github.com/dms-institute/world-model):
 
 ```bash
 python3 /path/to/world-model/tools/wmfs.py check DMST_WM
