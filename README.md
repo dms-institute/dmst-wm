@@ -2,16 +2,23 @@
 
 Math and physics world models for Dynamical Motif Systems Theory (DMST) and Relational Causal Density (RCD), part of the [Dynamical Motif Systems Institute](https://dmsinstitute.org).
 
+## Papers & Specifications (Separated by Layer)
+
+1. **[`papers/rcd-v0.2-definition.md`](papers/rcd-v0.2-definition.md)** — **Core DMST Definition (domain-agnostic):** Formal definition of Relational Causal Density (`RCD v0.2`) and `Bal` on directed acyclic causal graphs, structural properties (`1+0D` and `KR-3` vanishing, nilpotency finiteness at $z = 1$), and reference implementation.
+2. **[`papers/rcd-v0.2-causal-set-gravity.md`](papers/rcd-v0.2-causal-set-gravity.md)** *(Primary Physics Preprint Draft)* — **Causal-Set Gravity & Curvature Benchmarks:** FLRW Ricci ($-\alpha R$) and vacuum Weyl ($+\beta C^2$) signatures, zero-parameter Gibbons–Solodukhin Jacobi derivation (`69.6%`), large-$N$ ($N = 360 \to 1000$) benchmarks vs. smeared/unsmeared 4D Benincasa–Dowker (`SNR = 5.72` vs. `0.19–2.57` at $N = 1000$), `depth ≤ 3` locality decomposition (`92.6–99.0%` local), and `β = 0` vs. `β = 20` KR-3 Monte Carlo controls ([`scripts/rcd_v0_2/`](scripts/rcd_v0_2/README.md); index pointer at [`papers/rcd-v0.2.md`](papers/rcd-v0.2.md)).
+3. **[`papers/hasse-resolvent-qg-matter.md`](papers/hasse-resolvent-qg-matter.md)** *(Exploratory Finite-$N$ Working Note, separate from `rcd-v0.2`)* — **Gauge & Fermion Extensions on the Hasse Resolvent** ([`scripts/hasse_qg_matter/`](scripts/hasse_qg_matter/README.md)):
+   - **Reused foundations (existing Causal Set QFT, reproduced in 3+1D):** Johnston (2009) scalar Hasse retarded propagator $G_R$, Sorkin–Johnston (SJ) scalar vacuum $W_{\text{SJ}}$, horizon area scaling, and Sorkin $V_4^{-1/2}$ scaling.
+   - **Novel contributions (finite-$N$):** $U(1)$ and non-Abelian $SU(2)$ link-holonomy Hasse resolvents (exact local gauge invariance & non-commuting $\alpha^4$ Yang–Mills response), 3+1D 4-component Dirac CAR vacua coupled to $SU(2)$ holonomies with exact chiral symmetry, **zero-axiom Lean 4 proofs** of finite-$N$ resolvent variation and discrete non-Abelian Noether current conservation ([`HasseResolventTheorems.lean`](scripts/hasse_qg_matter/HasseResolventTheorems.lean)), and the Parallel Tempering discovery that `RCD v0.2` seals the sparse-$h=3$ loophole in `SJ + BD`.
+   - **Open / heuristic:** Full $\rho \to \infty$ continuum limit of curved non-Abelian gauge-coupled 3+1D Hasse resolvents (§5.3); no observational cosmology/DESI claims are made.
+4. **[`papers/rcd-v0.1.md`](papers/rcd-v0.1.md)** — Earlier undirected `RCD v0.1` definition and benchmarks ([`scripts/rcd_v0_1/`](scripts/rcd_v0_1/README.md)).
+
 ## Contents
 
 - **`DMST_WM/`** — Science and mathematics world model in WMFS format (definitions, observations, and hypotheses).
 - **`Physics_WM/`** — World model tracking the RCD action and discrete gravity/matter derivations.
-- **`papers/hasse-resolvent-qg-matter.md`** — Application of the `RCD v0.2` Hasse resolvent to Quantum Gravity and Matter: 3+1D Bekenstein–Hawking horizon area law, Sakharov/Jacobson induced gravity, localized Newtonian backreaction, Spin-1 $U(1)$ emergent Maxwell action, Spin-1/2 Dirac fermions & CAR vacuum, and scale-stable 3+1D spectral selection ([`scripts/hasse_qg_matter/`](scripts/hasse_qg_matter/README.md)).
-- **`papers/rcd-v0.2.md`** — Directed causal-set definition of `RCD v0.2`: manifold selection, Einstein–Hilbert ($-\alpha R$) and vacuum Weyl ($+\beta C^2$) curvature signatures, Gibbons–Solodukhin analytical derivation, and smeared 4D Benincasa–Dowker benchmarks ([`scripts/rcd_v0_2/`](scripts/rcd_v0_2/README.md)).
-- **`papers/rcd-v0.1.md`** — Spacetime definition and empirical testbench for Relational Causal Density (`RCD v0.1`), with reproducible benchmarks in [`scripts/rcd_v0_1/`](scripts/rcd_v0_1/README.md).
 - **`RCD_SPEC.md`** — Working specification and derivation notes for Relational Causal Density.
 - **`DERIVATION_TARGETS.md`** — Target derivations and falsification criteria.
-- **`scripts/`**, **`sim/`** — Numerical simulations and verification scripts for RCD models (`rcd_v3`, `rcd_v4`, etc.).
+- **`scripts/`**, **`sim/`** — Numerical simulations and verification scripts for RCD models (`rcd_v0_2`, `hasse_qg_matter`, `rcd_v3`, `rcd_v4`, etc.).
 - **`creative_ai/`** — Supporting experiments and scripts.
 - **`tools/general_knowledge/`** — Helper scripts for building math, physics, and computer-science Wikipedia-cited WMFS records.
 
