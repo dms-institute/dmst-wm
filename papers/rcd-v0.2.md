@@ -84,6 +84,9 @@ To eliminate outer-boundary artifacts, we evaluated exact closed-form geodesics 
 | **5. Localized Gaussian bump ($\sigma = 0.12$, 12 seeds)** | **`±41.7`..`±75.0`** | **`0`** | `-0.1575` vs `+0.2499` (`|δ|=0.18`) | **>10σ inhomogeneous detection** |
 
 ### 4.2 Volume-matched Ricci-sign falsification (`cosh` vs. `cos`, Weyl $= 0$, $V_4 = 0.70$, 15 seeds)
+
+![Volume-matched Ricci-sign falsification on T^3](figures/rcd_v02_ricci_linear.svg)
+
 | $\omega$ | $R(0)$ | `cosh` ($R > 0$) $\Delta\text{RCD}\times 10^3$ | `cos` ($R < 0$) $\Delta\text{RCD}\times 10^3$ | `cos - cosh` |
 |---:|---:|---|---|---:|
 | `0.8` | `±3.8` | `-0.0452` `[-0.0621, -0.0287]` | `+0.0441` `[+0.0266, +0.0614]` | `+0.0893` |
@@ -114,6 +117,8 @@ Plugging $\delta H_{\text{spatial}} = -\frac{7}{120\ln 2}\tau_{pq}^2 R$ directly
 ---
 
 ## 6. Head-to-Head Benchmark vs. Smeared and Unsmeared 4D Benincasa–Dowker Action
+
+![Head-to-head curvature SNR: RCD v0.2 vs smeared 4D Benincasa-Dowker](figures/rcd_v02_vs_bd_snr.svg)
 
 We compared `RCD v0.2` against the exact Dowker–Glaser (2013) 4D smeared Benincasa–Dowker action $S_{\text{BD}}^{(4)}(\varepsilon)$ ($\varepsilon = 1.00$ unsmeared; $\varepsilon < 1$ smeared) on the **exact same 12 $N = 360$ causal sets**:
 

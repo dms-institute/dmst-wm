@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="720" height="330" rx="10" fill="#0f141d" stroke="#263244" stroke-width="1"/>
+  <text x="28" y="34" fill="#eef3fa" font-size="15" font-weight="700">Head-to-Head Curvature SNR: RCD v0.2 vs. Smeared 4D Benincasa&#x2013;Dowker</text>
+  <text x="28" y="54" fill="#95a6bd" font-size="11.5">Exact same 12 causal sets (N = 360): Ricci SNR (cos vs. cosh, R&#x2080; = &#xB1;8.64) and Vacuum Weyl SNR (Kasner vs. flat)</text>
+
+  <!-- Legend -->
+  <rect x="28" y="68" width="12" height="10" rx="2" fill="#5ea1ff"/>
+  <text x="46" y="77" fill="#c9d6e8" font-size="11">Ricci SNR (cos &#x2212; cosh)</text>
+  <rect x="195" y="68" width="12" height="10" rx="2" fill="#3dd68c"/>
+  <text x="213" y="77" fill="#c9d6e8" font-size="11">Vacuum Weyl SNR (Kasner &#x2212; flat)</text>
+
+  <!-- Rows: scale 130 px per SNR unit starting at x=190 (max 3.5 -> 455 px, x=645) -->
+  <g font-size="11.5">
+    <!-- Row 1: RCD z=1.00 -->
+    <text x="178" y="114" fill="#eef3fa" font-weight="600" text-anchor="end">RCD v0.2 (z = 1.00)</text>
+    <rect x="190" y="98" width="413.4" height="11" rx="3" fill="#5ea1ff"/>
+    <text x="610" y="108" fill="#5ea1ff" font-size="10.5" font-weight="700">3.18</text>
+    <rect x="190" y="112" width="122.2" height="11" rx="3" fill="#3dd68c"/>
+    <text x="319" y="122" fill="#3dd68c" font-size="10.5">0.94</text>
+
+    <!-- Row 2: RCD z=0.75 -->
+    <text x="178" y="148" fill="#eef3fa" font-weight="600" text-anchor="end">RCD v0.2 (z = 0.75)</text>
+    <rect x="190" y="132" width="390.0" height="11" rx="3" fill="#5ea1ff"/>
+    <text x="587" y="142" fill="#5ea1ff" font-size="10.5" font-weight="700">3.00</text>
+    <rect x="190" y="146" width="123.5" height="11" rx="3" fill="#3dd68c"/>
+    <text x="320" y="156" fill="#3dd68c" font-size="10.5">0.95</text>
+
+    <!-- Row 3: RCD z=0.50 -->
+    <text x="178" y="182" fill="#eef3fa" font-weight="600" text-anchor="end">RCD v0.2 (z = 0.50)</text>
+    <rect x="190" y="166" width="377.0" height="11" rx="3" fill="#5ea1ff"/>
+    <text x="574" y="176" fill="#5ea1ff" font-size="10.5" font-weight="700">2.90</text>
+    <rect x="190" y="180" width="120.9" height="11" rx="3" fill="#3dd68c"/>
+    <text x="318" y="190" fill="#3dd68c" font-size="10.5">0.93</text>
+
+    <line x1="28" y1="201" x2="692" y2="201" stroke="#263244" stroke-width="1" stroke-dasharray="4,4"/>
+
+    <!-- Row 4: BD eps=0.10 -->
+    <text x="178" y="224" fill="#b8c7dc" text-anchor="end">4D BD (&#x3B5; = 0.10)</text>
+    <rect x="190" y="208" width="182.0" height="11" rx="3" fill="#5ea1ff" opacity="0.7"/>
+    <text x="379" y="218" fill="#95a6bd" font-size="10.5">1.40</text>
+    <rect x="190" y="222" width="248.3" height="11" rx="3" fill="#3dd68c" opacity="0.85"/>
+    <text x="445" y="232" fill="#3dd68c" font-size="10.5" font-weight="700">1.91</text>
+
+    <!-- Row 5: BD eps=0.50 -->
+    <text x="178" y="258" fill="#b8c7dc" text-anchor="end">4D BD (&#x3B5; = 0.50)</text>
+    <rect x="190" y="242" width="101.4" height="11" rx="3" fill="#5ea1ff" opacity="0.7"/>
+    <text x="298" y="252" fill="#95a6bd" font-size="10.5">0.78</text>
+    <rect x="190" y="256" width="36.4" height="11" rx="3" fill="#3dd68c" opacity="0.7"/>
+    <text x="233" y="266" fill="#95a6bd" font-size="10.5">0.28</text>
+
+    <!-- Row 6: BD eps=1.00 unsmeared -->
+    <text x="178" y="292" fill="#b8c7dc" text-anchor="end">4D BD (unsmeared)</text>
+    <rect x="190" y="276" width="81.9" height="11" rx="3" fill="#5ea1ff" opacity="0.7"/>
+    <text x="279" y="286" fill="#95a6bd" font-size="10.5">0.63</text>
+    <rect x="190" y="290" width="29.9" height="11" rx="3" fill="#3dd68c" opacity="0.7"/>
+    <text x="227" y="300" fill="#95a6bd" font-size="10.5">0.23</text>
+  </g>
+</svg>
