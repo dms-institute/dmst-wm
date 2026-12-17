@@ -32,7 +32,7 @@ This document gives a **domain-agnostic mathematical formalization** of that hie
 ### 2.4 Motif Promotion ($\Pi : D^k \to D^{k+1}$) and Bisimilar Promotion
 - **Motif Promotion:** A projection $\pi : V \to W$ between $G = (V, E_G)$ and $H = (W, E_H)$ is a *motif promotion* if every concrete transition either stays inside one motif or induces an abstract interface transition:
   $$E_G(u, v) \implies \pi(u) = \pi(v) \;\lor\; E_H(\pi(u), \pi(v)).$$
-- **Bisimilar (Dynamics-Preserving) Promotion:** A motif promotion $\pi$ additionally satisfies **forward path lifting (bisimulation)** if every abstract transition from $\pi(u)$ is realizable from $u$:
+- **Bisimilar (Dynamics-Preserving) Promotion:** A motif promotion $\pi$ additionally satisfies **forward path lifting (bisimulation)** (Park 1981) if every abstract transition from $\pi(u)$ is realizable from $u$:
   $$E_H(\pi(u), m') \implies \exists\, v \in V,\; E_G(u, v) \land \pi(v) = m'.$$
 
 ### 2.5 $D^1$ Holonomy Functors and $D^2$ Goals
@@ -70,7 +70,7 @@ Running [`scripts/iterated_dynamics/iterated_dynamics_demo.py`](../scripts/itera
    - Constant plaquette flux $B = 0.7$: $|W(p) - W(p')| = 0.685796 = |e^{iB} - 1|$ identically on every diamond rewrite.
 2. **Minimum Information to Preserve Higher-Order Dynamics (10-state asymmetric two-goal DAG):**
    - A lossy 6-motif quotient (`2.58 bits`) remains 1-Lipschitz (`True`) but introduces **`2` phantom shortcuts** (`exact_fiber = 30/32`)—paths reachable in the quotient that do not lift to concrete trajectories.
-   - Partition refinement computes the exact **coarsest bisimilar promotion** (`8` motifs, **`3.00 bits`**), achieving **`0` phantom shortcuts** (`exact_fiber = 30/30`). The exact minimum information cost to eliminate phantom planning in this system is `+0.415 bits` above the lossy quotient.
+   - Partition refinement (Paige & Tarjan 1987) computes the exact **coarsest bisimilar promotion** (`8` motifs, **`3.00 bits`**), achieving **`0` phantom shortcuts** (`exact_fiber = 30/30`). The exact minimum information cost to eliminate phantom planning in this system is `+0.415 bits` above the lossy quotient.
 3. **3-Level Composed Tower ($D^0 \to M_1 \to M_2$):**
    - Composing the coarsest bisimulation $\pi_1 : D^0 \to M_1$ (`8` motifs) with a second terminal-goal bisimulation $\pi_2 : M_1 \to M_2$ (`6` motifs) yields a bisimilar map $\pi_2 \circ \pi_1 : D^0 \to M_2$ with `0` phantom shortcuts (`exact_fiber = 26/26`) and exact contraction $d_2 \le d_1 \le d_0$ on all 30 reachable pairs.
 
@@ -100,7 +100,7 @@ All 6 theorems below are verified in [`scripts/iterated_dynamics/D1QuantumPatter
 | **Q1. Cross-$D^1$ Coupling Necessity** | `Q1_block_diag_resolvent_decoupled` *(0 axioms)* | If the link operator $L$ is block-diagonal across $V = A \sqcup B$ (zero $D^1$ paths crossing the cut), then the finite-$N$ Neumann resolvent $G_R = L \sum_{k=0}^n X^k$ remains strictly block-diagonal (zero cross-boundary propagation or SJ correlation). |
 | **Q2. Factorized $D^1$ Minor Vanishing** | `Q2_product_d1_plucker_zero` | Any factorizable bipartite $D^1$ amplitude $\Psi(a,b) = \psi_A(a)\psi_B(b)$ has identically zero $2\times 2$ Plücker minor. |
 | **Q3. Exact Purity = Plücker Obstruction** | `Q3_purity_lagrange_plucker_2x2`, `Q3_purity_zero_iff_plucker_zero_2x2` | For any $2\times 2$ real bipartite $D^1$ amplitude matrix $W$ with reduced operator $\rho_A = W W^\top$, $(\operatorname{Tr}\rho_A)^2 - \operatorname{Tr}(\rho_A^2) = 2(w_{00}w_{11} - w_{01}w_{10})^2$. Thus purity loss under trace-out vanishes **iff** the $2\times 2$ $D^1$ path-pair Plücker minor vanishes. |
-| **Q4. Classical Positive-Weight CHSH Ceiling** | `Q4_classical_chsh_exact_two` *(0 axioms)* | For every deterministic local assignment $a, a', b, b' \in \{-1, +1\}$, $(ab + ab' + a'b - a'b')^2 = 4$, so every positive-weight convex mixture over local $D^0$ or positive-weight $D^1$ paths obeys $|S_{\text{CHSH}}| \le 2$. |
+| **Q4. Classical Positive-Weight CHSH Ceiling** | `Q4_classical_chsh_exact_two` *(0 axioms)* | For every deterministic local assignment $a, a', b, b' \in \{-1, +1\}$, $(ab + ab' + a'b - a'b')^2 = 4$, so every positive-weight convex mixture over local $D^0$ or positive-weight $D^1$ paths obeys $|S_{\text{CHSH}}| \le 2$ (Bell 1964; Clauser et al. 1969). |
 | **Q5. $D^1 \times D^1$ Interference Cross-Term** | `Q5_d1_interference_cross_term` | $(x + y)^2 = x^2 + y^2 + 2xy$: non-additivity of squared path sums lives strictly on pairs of distinct $D^1$ paths. |
 
 ### 5.3 Finite Computational Checks (`d1_quantum_patterns_demo.py`)
@@ -126,14 +126,14 @@ Running [`scripts/iterated_dynamics/d1_quantum_patterns_demo.py`](../scripts/ite
 
 ## 6. Application: Fake Paths, Total Positivity (`Gr_>=0`), and the Tree Amplituhedron
 
-Postnikov's positive Grassmannian $\mathrm{Gr}_{\ge 0}(k, n)$—the direct building block of the tree Amplituhedron $\mathcal{A}_{n,k,m}$ via $Y = C Z$—is parameterized by boundary $D^1$ path-sum matrices $M_G(i, j) = \sum_{\gamma \in D^1(s_i, t_j)} \prod_{e \in \gamma} w_G(e)$ on weighted planar DAGs $G$. Applying an acyclic motif promotion (vertex partition) $\pi : G \to H = G/\pi$ with inherited positive weights $w_H(a \to b) = \sum_{u \in a, v \in b} w_G(u \to v)$ (preserving boundary sources $S$ and sinks $T$ as singletons) yields an exact geometric link between **fake (phantom) $D^1$ paths** and **Positive Geometry**.
+Postnikov's (2006) positive Grassmannian $\mathrm{Gr}_{\ge 0}(k, n)$—the direct building block of the tree Amplituhedron $\mathcal{A}_{n,k,m}$ (Arkani-Hamed & Trnka 2014) via $Y = C Z$—is parameterized by boundary $D^1$ path-sum matrices $M_G(i, j) = \sum_{\gamma \in D^1(s_i, t_j)} \prod_{e \in \gamma} w_G(e)$ on weighted planar DAGs $G$. Applying an acyclic motif promotion (vertex partition) $\pi : G \to H = G/\pi$ with inherited positive weights $w_H(a \to b) = \sum_{u \in a, v \in b} w_G(u \to v)$ (preserving boundary sources $S$ and sinks $T$ as singletons) yields an exact geometric link between **fake (phantom) $D^1$ paths** and **Positive Geometry**.
 
 ### 6.1 Exact Four-Phase Classification & Positivity-Preservation Criterion
 
 **Theorem (Universal Positivity Preservation under Acyclic Motif Promotion).** Let $G$ be a finite planar DAG with ordered boundary sources $S$ and sinks $T$, and let $\pi : G \to H = G/\pi$ be any acyclic motif promotion keeping $S$ and $T$ distinct. Then the weight-inheriting quotient boundary matrix $M_H(w_G)$ is totally non-negative ($C_H \in \mathrm{Gr}_{\ge 0}(k, n)$, hence $Y_H = C_H Z \in \mathcal{A}_{n,k,m}$ for all totally positive external kinematics $Z$) **for every strictly positive edge weighting $w_G > 0$** **if and only if** $H$ contains **no odd-permutation vertex-disjoint $r$-tuple of $D^1$ boundary paths** ($2 \le r \le k$).
 
 *Proof sketch (why correlated inherited weights $w_H(w_G)$ cannot rescue a crossing):*
-- ($\Leftarrow$) By the Lindström–Gessel–Viennot (LGV) lemma, every $r \times r$ minor of $M_H$ is a positive sum of weights of vertex-disjoint $r$-tuples when no odd-permutation tuple exists, so all minors remain $\ge 0$ for all $w_G > 0$.
+- ($\Leftarrow$) By the Lindström–Gessel–Viennot (LGV) lemma (Lindström 1973; Gessel & Viennot 1985), every $r \times r$ minor of $M_H$ is a positive sum of weights of vertex-disjoint $r$-tuples when no odd-permutation tuple exists, so all minors remain $\ge 0$ for all $w_G > 0$.
 - ($\Rightarrow$) If $H$ contains an odd-permutation vertex-disjoint $r$-tuple $(p_1, \dots, p_r)$ from $I$ to $J$ ($\operatorname{sgn}\sigma = -1$), its edges $F = \bigcup_t E(p_t)$ are pairwise disjoint simple paths in $H$. Picking one concrete preimage edge $\tilde{e} \in E(G)$ for each $e \in F$ (automatically distinct in $G$), setting $w_G(\tilde{e}) = 1$ and $w_G(e') = \varepsilon > 0$ on all other edges of $G$ gives $M_H[I, J](w_G(\varepsilon)) = P_\sigma + O(\varepsilon)$, so $\det M_H[I, J] = -1 + O(\varepsilon) < 0$ (exiting $\mathrm{Gr}_{\ge 0}$). For $k = 2$, Cauchy–Binet on the cyclic Amplituhedron bracket gives $\langle Y_H, Z_0, Z_1 \rangle = -\langle 0, 1, 2+a, 2+b \rangle + O(\varepsilon) < 0$, ejecting $Y_H = C_H Z$ from $\mathcal{A}_{n,2,2}$ for **every** totally positive $Z$.
 
 Every acyclic motif promotion of a planar Postnikov DAG falls into one of **four geometric phases**:
@@ -198,3 +198,16 @@ python3 scripts/iterated_dynamics/iterated_dynamics_demo.py
 python3 scripts/iterated_dynamics/d1_quantum_patterns_demo.py
 python3 scripts/iterated_dynamics/positive_geometry_quotient_demo.py
 ```
+
+---
+
+## References
+
+- Arkani-Hamed, N., & Trnka, J. (2014). The Amplituhedron. *Journal of High Energy Physics*, 2014(10), 030.
+- Bell, J. S. (1964). On the Einstein Podolsky Rosen paradox. *Physics Physique Fizika*, 1(3), 195–200.
+- Clauser, J. F., Horne, M. A., Shimony, A., & Holt, R. A. (1969). Proposed experiment to test local hidden-variable theories. *Physical Review Letters*, 23(15), 880–884.
+- Gessel, I., & Viennot, G. (1985). Binomial determinants, paths, and hook length formulae. *Advances in Mathematics*, 58(3), 300–321.
+- Lindström, B. (1973). On the vector representations of induced matroids. *Bulletin of the London Mathematical Society*, 5(1), 85–90.
+- Park, D. (1981). Concurrency and automata on infinite sequences. In *Theoretical Computer Science*, Lecture Notes in Computer Science, Vol. 104, 167–183. Springer.
+- Paige, R., & Tarjan, R. E. (1987). Three partition refinement algorithms. *SIAM Journal on Computing*, 16(6), 973–989.
+- Postnikov, A. (2006). Total positivity, Grassmannians, and networks. arXiv:math/0609764.
