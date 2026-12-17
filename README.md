@@ -2,6 +2,8 @@
 
 Math and physics world models for Dynamical Motif Systems Theory (DMST) and Relational Causal Density (RCD), part of the [Dynamical Motif Systems Institute](https://dmsinstitute.org).
 
+New contributors: see [START_HERE.md](START_HERE.md).
+
 ## Papers & Specifications (Separated by Layer)
 
 1. **[`papers/rcd-v0.2-definition.md`](papers/rcd-v0.2-definition.md)** — **Core DMST Definition (domain-agnostic):** Formal definition of Relational Causal Density (`RCD v0.2`) and `Bal` on directed acyclic causal graphs, structural properties (`1+0D` and `KR-3` vanishing, nilpotency finiteness at $z = 1$), and reference implementation.
