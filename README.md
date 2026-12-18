@@ -19,6 +19,7 @@ New contributors: see [START_HERE.md](START_HERE.md).
 
 - **`lean_goals/`** — Machine-checked **Lean 4 Verification Goals** (14 open zero-Mathlib targets across **Physics** [`RCD v0.2`, causal sets, discrete gauge/QFT] and **Math** [Differential Geometry × Positive Geometry × Dynamical Systems]), verified by `python3 lean_goals/check_goals.py` ([`lean_goals/README.md`](lean_goals/README.md)).
 - **`DMST_WM/`** — Science and mathematics world model in WMFS format (definitions, observations, and hypotheses).
+- **`Consciousness_WM/`**: the Consciousness Phenomena Benchmark (CPB v0.3) as a hypothesis space. It has 100 constraint definitions and Lean-checked lemmas that rule out whole model classes ([`scripts/consciousness/`](scripts/consciousness/README.md)).
 - **`Physics_WM/`** — World model tracking the RCD action and discrete gravity/matter derivations.
 - **`RCD_SPEC.md`** — Working specification and derivation notes for Relational Causal Density.
 - **`DERIVATION_TARGETS.md`** — Target derivations and falsification criteria.

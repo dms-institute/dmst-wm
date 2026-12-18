@@ -1,0 +1,1825 @@
+{
+  "benchmark": "Consciousness Phenomena Benchmark",
+  "version": "0.3.0",
+  "updated": "2026-12-15",
+  "scope": "phenomena-only",
+  "description": "A theory-neutral catalog of 100 empirical consciousness phenomena across 10 constraint classes, each paired with a qualitative constraint and a quantitative target. A minimal theory of consciousness should account for all entries from a compact, explicit set of axioms (Stage 1: qualitative coverage) before reproducing their measured numerical signatures (Stage 2: quantitative reproduction).",
+  "scoring_protocol": {
+    "stage_1_qualitative": "Explain all 100 phenomena from a compact, fixed set of axioms without ad hoc per-phenomenon patches; state an explicit falsifier for each explanation.",
+    "stage_2_quantitative": "Reproduce the numerical targets (thresholds, hysteresis, distributions, latencies, complexity/entropy shifts, cross-decoding performance, criticality, capacity) under a single shared parameterization."
+  },
+  "classes": [
+    {
+      "id": "global-states",
+      "name": "1. Global States & Level",
+      "summary": "Wakefulness, sleep, anesthesia, hysteresis, seizures, local sleep, mind-blanking, and disorders of consciousness."
+    },
+    {
+      "id": "altered-states",
+      "name": "2. Altered States & Convergence",
+      "summary": "Pharmacological, breathwork, sensory-deprivation, hypnagogic, hypnotic, dissociative, NDE, and contemplative states."
+    },
+    {
+      "id": "anatomical-access",
+      "name": "3. Anatomical & Access Dissociations",
+      "summary": "Lesions, commissurotomy, neglect, agnosia, blindsight, prosopagnosia, Capgras, and subcortical gating."
+    },
+    {
+      "id": "temporal-binding",
+      "name": "4. Temporal Dynamics & Binding",
+      "summary": "Bistable dominance, ignition, masking, postdiction, chronostasis, saccades, MIB, and no-report paradigms."
+    },
+    {
+      "id": "perceptual-qualia",
+      "name": "5. Perceptual Construction & Qualia",
+      "summary": "Filling-in, cross-modal illusions, synesthesia, aphantasia, phantom limbs, adaptation, prisms, and bistable figures."
+    },
+    {
+      "id": "affect-valence",
+      "name": "6. Affect, Valence & Pain",
+      "summary": "Pain asymbolia, placebo/nocebo, thermal grill, wanting vs. liking, musical anhedonia, CIP, and homeostasis."
+    },
+    {
+      "id": "self-metacognition",
+      "name": "7. Self, Agency, Memory & Metacognition",
+      "summary": "Body illusions, lucid dreaming, agency, amnesia, meta-d', OBEs, choice blindness, inner speech, flow, and TOT."
+    },
+    {
+      "id": "psychiatric-boundary",
+      "name": "8. Psychiatric & Cognitive Boundaries",
+      "summary": "Aberrant salience, OCD error-feeling, visual snow, Cotard's, parasomnias, insight, WM bottleneck, and semantic satiation."
+    },
+    {
+      "id": "interoception-sleep",
+      "name": "9. Interoception, Sleep & Embodiment",
+      "summary": "Heartbeat & respiratory gating, white dreams, lucid two-way dialogue, sensory substitution, mirror-touch, and microsleeps."
+    },
+    {
+      "id": "comparative-architecture",
+      "name": "10. Comparative, Architectural & Criticality",
+      "summary": "Corvids, insects, fish, cephalopods, hemispherectomy, ICMS, organoids, unihemispheric sleep, criticality, and COGITATE."
+    }
+  ],
+  "phenomena": [
+    {
+      "id": "CPB-001",
+      "class": "global-states",
+      "title": "Anesthesia & Sleep Complexity Collapse (PCI Threshold)",
+      "finding": "TMS-evoked spatiotemporal complexity (Perturbational Complexity Index, PCI) drops reliably during NREM slow-wave sleep, propofol/midazolam/xenon anesthesia, and unresponsive wakefulness syndrome, while staying high during wakefulness, REM dreaming, and minimally conscious states.",
+      "qualitative_constraint": "A theory must distinguish integrated, differentiated dynamics from both local stereotyped activity and global hypersynchrony.",
+      "numerical_target": "Empirical separation threshold PCI* ≈ 0.31 across wakefulness, sleep, anesthesia, and disorders of consciousness.",
+      "citations": [
+        "Casali et al. (2013), Science Translational Medicine",
+        "Casarotto et al. (2016), Annals of Neurology"
+      ],
+      "tags": [
+        "level",
+        "complexity",
+        "anesthesia",
+        "sleep"
+      ]
+    },
+    {
+      "id": "CPB-002",
+      "class": "global-states",
+      "title": "Ketamine & REM Unresponsive Dreaming (Arousal–Experience Dissociation)",
+      "finding": "Anesthetic-dose ketamine and REM sleep produce behavioral unresponsiveness to external stimuli yet support vivid internal conscious experience, accompanied by high perturbational complexity comparable to wakefulness.",
+      "qualitative_constraint": "Consciousness cannot be equated with overt behavioral responsiveness or sensory-motor coupling to the external environment.",
+      "numerical_target": "PCI remains above the ~0.31 conscious threshold during ketamine anesthesia and REM sleep despite behavioral unresponsiveness.",
+      "citations": [
+        "Sarasso et al. (2015), Current Biology"
+      ],
+      "tags": [
+        "level",
+        "dreaming",
+        "ketamine",
+        "dissociation"
+      ]
+    },
+    {
+      "id": "CPB-003",
+      "class": "global-states",
+      "title": "Covert Consciousness (Cognitive Motor Dissociation)",
+      "finding": "A substantial minority of behaviorally unresponsive patients with severe brain injury willfully modulate cortical activity in response to verbal motor-imagery commands.",
+      "qualitative_constraint": "Conscious comprehension and volitional modulation can persist even when all overt motor output pathways are severed or blocked.",
+      "numerical_target": "Covert command-following detected in roughly 15–25% of behaviorally unresponsive DoC patients in multi-center cohorts.",
+      "citations": [
+        "Owen et al. (2006), Science",
+        "Bodien et al. (2024), New England Journal of Medicine"
+      ],
+      "tags": [
+        "agency",
+        "clinical",
+        "dissociation"
+      ]
+    },
+    {
+      "id": "CPB-004",
+      "class": "global-states",
+      "title": "Anesthetic Hysteresis (Neural Inertia)",
+      "finding": "Loss of consciousness during induction occurs at a systematically higher anesthetic concentration than recovery of consciousness during emergence, even after controlling for pharmacokinetics.",
+      "qualitative_constraint": "Conscious and unconscious states act as distinct dynamical attractors separated by an energy/stability barrier (hysteresis), not a simple memoryless function of drug concentration.",
+      "numerical_target": "Non-zero EC50 gap between induction and emergence (neural inertia) across volatile anesthetics and species.",
+      "citations": [
+        "Friedman et al. (2010), PLoS ONE",
+        "Proekt & Kelz (2021), British Journal of Anaesthesia"
+      ],
+      "tags": [
+        "anesthesia",
+        "hysteresis",
+        "attractors",
+        "phase-transition"
+      ]
+    },
+    {
+      "id": "CPB-005",
+      "class": "global-states",
+      "title": "Absence Seizures & Generalized Hypersynchrony",
+      "finding": "Generalized absence seizures produce intense, high-amplitude, globally synchronized 3 Hz spike-and-wave discharges across corticothalamic networks while completely abolishing conscious awareness.",
+      "qualitative_constraint": "Rules out high neural firing rate, high energy consumption, or global synchronization alone as sufficient for consciousness; differentiation/information is also required.",
+      "numerical_target": "High-amplitude ~3 Hz generalized spike-and-wave synchrony paired with complete behavioral and experiential arrest.",
+      "citations": [
+        "Blumenfeld (2005), Epilepsia"
+      ],
+      "tags": [
+        "seizure",
+        "synchrony",
+        "level",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CPB-006",
+      "class": "global-states",
+      "title": "Locked-In Syndrome (Intact Consciousness Without Motor Output)",
+      "finding": "Ventral pontine lesions abolish nearly all voluntary motor output (except vertical eye movements/blinking) while preserving normal wakeful consciousness, cognition, and cortical complexity.",
+      "qualitative_constraint": "Ongoing bodily action or motor feedback is not required to sustain rich, lucid conscious experience.",
+      "numerical_target": "Normal wakeful PCI (> 0.31) and intact cognitive event-related potentials despite near-total paralysis.",
+      "citations": [
+        "Laureys et al. (2005), Progress in Brain Research"
+      ],
+      "tags": [
+        "clinical",
+        "motor",
+        "level"
+      ]
+    },
+    {
+      "id": "CPB-007",
+      "class": "global-states",
+      "title": "Intraoperative Connected Consciousness (Isolated Forearm Technique)",
+      "finding": "Under general anesthesia with neuromuscular blockade, a minority of patients follow verbal squeeze commands via an isolated forearm cuff while showing complete postoperative amnesia for the episode.",
+      "qualitative_constraint": "Connected conscious awareness and volitional responsiveness can occur during anesthesia without leaving any episodic memory trace.",
+      "numerical_target": "Roughly 4–5% isolated-forearm responsiveness rate in clinical anesthesia cohorts paired with near-zero postoperative explicit recall.",
+      "citations": [
+        "Sanders et al. (2012), Anesthesiology",
+        "Russell (2013), Anaesthesia"
+      ],
+      "tags": [
+        "anesthesia",
+        "memory",
+        "dissociation",
+        "level"
+      ]
+    },
+    {
+      "id": "CPB-008",
+      "class": "global-states",
+      "title": "Local Sleep in Awake Brains",
+      "finding": "During prolonged wakefulness, localized groups of cortical neurons briefly enter slow-wave OFF-states while the rest of the brain remains awake, causing momentary behavioral and attentional lapses.",
+      "qualitative_constraint": "Sleep–wake transitions are not purely global switches; local cortical pockets can drop offline and degrade conscious performance.",
+      "numerical_target": "Transient 50–300 ms local neuronal OFF-periods and slow-wave intrusions predicting omission/commission errors during sleep-deprived wakefulness.",
+      "citations": [
+        "Vyazovskiy et al. (2011), Nature",
+        "Andrillon et al. (2021), Nature Communications"
+      ],
+      "tags": [
+        "sleep",
+        "local-dynamics",
+        "attention",
+        "lapses"
+      ]
+    },
+    {
+      "id": "CPB-009",
+      "class": "global-states",
+      "title": "Mind-Blanking (Wakeful Contentless Gaps)",
+      "finding": "During ordinary wakefulness, individuals periodically report a complete absence of reportable mental content ('mind-blanking'), associated with global slow-wave-like EEG states and widespread functional hyper-connectivity.",
+      "qualitative_constraint": "Wakefulness does not guarantee continuous reportable thought or imagery; consciousness can momentarily drop into low-differentiation blanks.",
+      "numerical_target": "Mind-blanking accounts for ~5–20% of experience-sampling probes, accompanied by elevated global fMRI/EEG synchronization and slower reaction times.",
+      "citations": [
+        "Ward & Wegner (2013), Frontiers in Psychology",
+        "Andrillon et al. (2021), Nature Communications"
+      ],
+      "tags": [
+        "mind-blanking",
+        "wakefulness",
+        "synchrony"
+      ]
+    },
+    {
+      "id": "CPB-010",
+      "class": "global-states",
+      "title": "Paradoxical Awakening (Zolpidem in Disorders of Consciousness)",
+      "finding": "In a small subset of patients with severe chronic brain injury, the GABA-A sedative zolpidem paradoxically restores wakeful communication, motor control, and cortical metabolism for several hours.",
+      "qualitative_constraint": "Global conscious recovery can depend on disinhibiting specific striato-pallido-thalamocortical loops rather than simply increasing general neural excitation.",
+      "numerical_target": "Transient dramatic CRS-R clinical improvement in ~5% of chronic DoC responders, reversing within ~3–4 hours as drug clears.",
+      "citations": [
+        "Clauss & Nel (2006), NeuroRehabilitation",
+        "Whyte et al. (2014), American Journal of Physical Medicine & Rehabilitation"
+      ],
+      "tags": [
+        "clinical",
+        "thalamus",
+        "disinhibition",
+        "pharmacology"
+      ]
+    },
+    {
+      "id": "CPB-011",
+      "class": "altered-states",
+      "title": "DMT & High-Ventilation Breathwork Shared Neurophenomenology",
+      "finding": "Pharmacological induction (inhaled freebase DMT) and non-pharmacological induction (high-ventilation breathwork) both separate into two Temporal Experience Tracing (TET) clusters including a shared psychedelic-like state; EEG permutation entropy is the most consistent predictor across both, and cross-dataset decoding succeeds above chance.",
+      "qualitative_constraint": "Distinct physical/physiological triggers must be able to push the system into a convergent phenomenological and dynamical regime (multiple realizability of altered states).",
+      "numerical_target": "Increased EEG permutation entropy predicting psychedelic-like phenomenology in both datasets; cross-dataset classifier AUC ≈ 0.55 (modest but significantly above chance).",
+      "citations": [
+        "Lewis-Healey et al., \"DMT and breathwork have a shared neurophenomenology\""
+      ],
+      "tags": [
+        "psychedelics",
+        "breathwork",
+        "entropy",
+        "convergence"
+      ]
+    },
+    {
+      "id": "CPB-012",
+      "class": "altered-states",
+      "title": "Psychedelic Signal Complexity & Ego Dissolution",
+      "finding": "Classic psychedelics (psilocybin, LSD) and sub-anesthetic ketamine elevate spontaneous neural signal diversity above resting wakefulness while attenuating alpha power and default-mode network coherence, correlating with subjective ego dissolution.",
+      "qualitative_constraint": "A theory must separate elevated-complexity, richly structured conscious states from uncorrelated noise, and explain how self-boundary dissolution occurs without loss of consciousness.",
+      "numerical_target": "Significant above-baseline increases in spontaneous Lempel-Ziv complexity (LZc) alongside alpha-band power reduction.",
+      "citations": [
+        "Schartner et al. (2017), Scientific Reports",
+        "Carhart-Harris et al. (2014), Frontiers in Human Neuroscience"
+      ],
+      "tags": [
+        "psychedelics",
+        "complexity",
+        "ego-dissolution"
+      ]
+    },
+    {
+      "id": "CPB-013",
+      "class": "altered-states",
+      "title": "Minimal Phenomenal Experience & Cessation (Nirodha)",
+      "finding": "Trained meditators report contentless, selfless states of pure awareness (awareness without a personal narrative self-model) as well as brief, complete cessations of conscious experience followed by sudden re-emergence.",
+      "qualitative_constraint": "Tests whether a narrative or bodily self-model is strictly necessary for consciousness, and how a wakeful system can transiently drop out of experience without pharmacological sedation.",
+      "numerical_target": "Distinct electrophysiological signatures (e.g., alpha-band suppression and spectral shifts) bracketing reported cessation events relative to baseline meditation.",
+      "citations": [
+        "Metzinger (2020), Philosophy and the Mind Sciences",
+        "Laukkonen et al. (2023), Progress in Brain Research"
+      ],
+      "tags": [
+        "meditation",
+        "self-model",
+        "pure-awareness",
+        "cessation"
+      ]
+    },
+    {
+      "id": "CPB-014",
+      "class": "altered-states",
+      "title": "Sensory Deprivation & Ganzfeld Hallucinations",
+      "finding": "Exposure to uniform, unstructured sensory input (visual Ganzfeld or sensory deprivation tanks) reliably induces spontaneous vivid visual and auditory imagery/hallucinations within minutes to hours.",
+      "qualitative_constraint": "Conscious perception is actively generated by endogenous dynamics rather than passively mirroring external sensory input.",
+      "numerical_target": "High incidence of spontaneous structured imagery within ~10–30 min of uniform Ganzfeld exposure, accompanied by alpha/theta shifts.",
+      "citations": [
+        "Wackermann et al. (2008), Perception",
+        "Lloyd et al. (2012), Consciousness and Cognition"
+      ],
+      "tags": [
+        "hallucination",
+        "generative",
+        "sensory-deprivation"
+      ]
+    },
+    {
+      "id": "CPB-015",
+      "class": "altered-states",
+      "title": "Hypnagogia & Sleep-Onset Micro-States (N1)",
+      "finding": "The brief N1 sleep-onset transition produces vivid, fleeting imagery, loosened associative boundaries, and a measurable boost in insight problem-solving while EEG shifts from posterior alpha to theta.",
+      "qualitative_constraint": "Transitional dynamical states between wakefulness and sleep alter the structure and constraints of conscious content rather than simply dimming it linearly.",
+      "numerical_target": "Roughly 2–3× higher rate of hidden-rule insight after brief N1 hypnagogic onset compared to wakefulness or deeper N2 sleep.",
+      "citations": [
+        "Hori et al. (1994), Sleep Onset: Normal and Abnormal Processes",
+        "Lacaux et al. (2021), Science Advances"
+      ],
+      "tags": [
+        "sleep",
+        "hypnagogia",
+        "transitions",
+        "insight"
+      ]
+    },
+    {
+      "id": "CPB-016",
+      "class": "altered-states",
+      "title": "Dissociative Detachment & Posteromedial Rhythm",
+      "finding": "Sub-anesthetic ketamine, PCP, and focal electrical stimulation of posteromedial/retrosplenial cortex induce a distinct 1–3 Hz oscillation that decouples felt bodily selfhood from ongoing sensory awareness.",
+      "qualitative_constraint": "First-person bodily integration can be selectively decoupled from sensory experience by a localized low-frequency rhythm without extinguishing consciousness.",
+      "numerical_target": "Localized 1–3 Hz rhythm in layer-5 retrosplenial / posteromedial cortex tracking dissociative state onset in mice and human intracranial recordings.",
+      "citations": [
+        "Vesuna et al. (2020), Nature",
+        "Sierra & Berrios (2000), Psychiatry Research"
+      ],
+      "tags": [
+        "dissociation",
+        "ketamine",
+        "oscillations",
+        "self-model"
+      ]
+    },
+    {
+      "id": "CPB-017",
+      "class": "altered-states",
+      "title": "5-MeO-DMT Non-Dual Dissolution & Transient Whiteout",
+      "finding": "Unlike N,N-DMT's hyper-structured visual geometry, 5-MeO-DMT frequently induces rapid collapse of sensory/narrative content into either non-dual unity or a brief amnesic 'whiteout' despite intact wakeful physiology.",
+      "qualitative_constraint": "Closely related serotonergic compounds can produce radically different phenomenological geometries (rich sensory-entropic vs. contentless non-dual/whiteout).",
+      "numerical_target": "High mystical/ego-dissolution scores paired with markedly lower visual-imagery ratings than N,N-DMT and high incidence of transient recall gaps at peak dose.",
+      "citations": [
+        "Reckweg et al. (2022), Frontiers in Pharmacology",
+        "Timmermann et al. (2019), Scientific Reports"
+      ],
+      "tags": [
+        "psychedelics",
+        "non-dual",
+        "ego-dissolution"
+      ]
+    },
+    {
+      "id": "CPB-018",
+      "class": "altered-states",
+      "title": "Hypnotic Suggestion Overriding Automatic Processing (Stroop & Color)",
+      "finding": "In highly hypnotizable individuals, post-hypnotic suggestions can eliminate the classic Stroop color-word interference effect and modulate V4 visual cortex responses when viewing color vs. grayscale stimuli.",
+      "qualitative_constraint": "Top-down attentional/executive priors can directly reshape early sensory processing and override supposedly automatic cognitive routines.",
+      "numerical_target": "Near-complete reduction of Stroop reaction-time interference (~50–100 ms effect abolished) and reduced ACC conflict activity under suggestion.",
+      "citations": [
+        "Raz et al. (2002), PNAS",
+        "Kosslyn et al. (2000), American Journal of Psychiatry"
+      ],
+      "tags": [
+        "hypnosis",
+        "top-down",
+        "priors",
+        "attention"
+      ]
+    },
+    {
+      "id": "CPB-019",
+      "class": "altered-states",
+      "title": "Sleep Paralysis & Intruder Hallucinations",
+      "finding": "During REM-to-wake transitions, wakeful environmental awareness can return while REM muscle atonia and vivid threat/presence hallucinations remain active.",
+      "qualitative_constraint": "Wakeful awareness, motor-output gating, and endogenous dream generation are independently switchable modules that can overlap in hybrid states.",
+      "numerical_target": "Lifetime prevalence ~8% in general population (~28% in students), with high co-occurrence of sensed-presence and chest-pressure hallucinations during REM atonia.",
+      "citations": [
+        "Cheyne et al. (1999), Consciousness and Cognition",
+        "Denis et al. (2018), Sleep Medicine Reviews"
+      ],
+      "tags": [
+        "sleep",
+        "rem",
+        "hallucination",
+        "dissociation"
+      ]
+    },
+    {
+      "id": "CPB-020",
+      "class": "altered-states",
+      "title": "Near-Death Experiences (NDEs) & Terminal Gamma Surge",
+      "finding": "During acute hypoxia/cardiac arrest, a subset of dying brains exhibit transient surges in high-frequency gamma power and posterior-to-prefrontal coupling, paralleling structured NDE reports in survivors.",
+      "qualitative_constraint": "Extreme metabolic stress can transiently trigger organized, high-frequency coherent dynamics rather than immediate monotonic decay into silence.",
+      "numerical_target": "Transient > 2–10× surge in gamma-band (> 25–100 Hz) power and cross-regional coherence in posterior hot-zone electrodes during early asphyxia/cardiac arrest.",
+      "citations": [
+        "Borjigin et al. (2013), PNAS",
+        "Xu et al. (2023), PNAS"
+      ],
+      "tags": [
+        "nde",
+        "gamma",
+        "coherence",
+        "extreme-states"
+      ]
+    },
+    {
+      "id": "CPB-021",
+      "class": "anatomical-access",
+      "title": "Cerebellar Agenesis vs. Corticothalamic Necessity",
+      "finding": "The human cerebellum contains ~69 billion neurons (~80% of all brain neurons) arranged in largely modular, feedforward microcircuits, yet congenital absence or extensive resection leaves core conscious experience intact.",
+      "qualitative_constraint": "Raw neuron count, metabolic activity, and high-throughput motor computation are insufficient for consciousness; network topology/recurrence matters.",
+      "numerical_target": "~80% of brain neurons absent or lesioned with preserved baseline consciousness, versus small focal lesions in posterior cortex/thalamus/brainstem abolishing or severely altering it.",
+      "citations": [
+        "Yu et al. (2015), Brain",
+        "Tononi et al. (2016), Nature Reviews Neuroscience"
+      ],
+      "tags": [
+        "anatomy",
+        "topology",
+        "feedforward"
+      ]
+    },
+    {
+      "id": "CPB-022",
+      "class": "anatomical-access",
+      "title": "Split-Brain Hemisphere Independence",
+      "finding": "Surgical section of the corpus callosum yields independently accessible visual-perceptual streams in the left and right hemispheres (each capable of reporting or acting on stimuli unavailable to the other).",
+      "qualitative_constraint": "Direct high-bandwidth inter-regional coupling is required to maintain a single unified perceptual field; severing the bridge splits access.",
+      "numerical_target": "Hemifield-specific discrimination and cross-hemifield transfer failure following complete callosotomy.",
+      "citations": [
+        "Sperry (1968), American Psychologist",
+        "Gazzaniga (2005), Nature Reviews Neuroscience",
+        "Pinto et al. (2017), Brain"
+      ],
+      "tags": [
+        "unity",
+        "anatomy",
+        "disconnection"
+      ]
+    },
+    {
+      "id": "CPB-023",
+      "class": "anatomical-access",
+      "title": "Blindsight & Subliminal Processing (Performance Without Visibility)",
+      "finding": "Patients with primary visual cortex (V1) lesions—and neurotypical observers under brief masked presentation—can discriminate orientation, motion, or emotion well above chance while reporting zero subjective visibility.",
+      "qualitative_constraint": "Complex sensory-motor information processing can occur without entering awareness; a theory must specify the gating or threshold condition that separates unconscious processing from conscious access.",
+      "numerical_target": "Forced-choice sensitivity d' > 0 (often 70–90% accuracy in blindsight) paired with subjective visibility rating = 0.",
+      "citations": [
+        "Weiskrantz (1986), Blindsight",
+        "Kouider & Dehaene (2007), Philosophical Transactions of the Royal Society B"
+      ],
+      "tags": [
+        "access",
+        "gating",
+        "unconscious"
+      ]
+    },
+    {
+      "id": "CPB-024",
+      "class": "anatomical-access",
+      "title": "Hemispatial Neglect (Loss of Half of Conscious Space)",
+      "finding": "Right parietal lesions abolish conscious awareness of the left half of space—and even the left half of recalled mental imagery—despite intact primary visual cortex and unconscious semantic priming from neglected stimuli.",
+      "qualitative_constraint": "Spatial awareness is an active representational frame that can be asymmetrically truncated without destroying early sensory encoding.",
+      "numerical_target": "Severe contralesional omission rates on line bisection/cancellation paired with preserved unconscious priming (e.g., burning-house choice bias).",
+      "citations": [
+        "Driver & Mattingley (1998), Nature Neuroscience",
+        "Bisiach & Luzzatti (1978), Cortex"
+      ],
+      "tags": [
+        "attention",
+        "space",
+        "lesion",
+        "neglect"
+      ]
+    },
+    {
+      "id": "CPB-025",
+      "class": "anatomical-access",
+      "title": "Visual Form Agnosia & Dorsal–Ventral Dissociation (Patient DF)",
+      "finding": "Ventral-stream (lateral occipital) lesions abolish conscious perception of object shape and orientation while preserving accurate dorsal-stream visuomotor grasping and posting.",
+      "qualitative_constraint": "Online sensorimotor control and conscious perceptual representation rely on dissociable functional pathways.",
+      "numerical_target": "Near-chance explicit orientation matching paired with near-normal grip aperture scaling and hand-orientation posting accuracy.",
+      "citations": [
+        "Goodale & Milner (1992), Trends in Neurosciences"
+      ],
+      "tags": [
+        "dissociation",
+        "vision",
+        "motor",
+        "lesion"
+      ]
+    },
+    {
+      "id": "CPB-026",
+      "class": "anatomical-access",
+      "title": "Achromatopsia & Akinetopsia (Selective Qualia Ablation)",
+      "finding": "Focal lesions to cortical area V4 selectively abolish color experience (achromatopsia), while lesions to V5/MT selectively abolish smooth visual motion perception (akinetopsia), leaving other visual dimensions intact.",
+      "qualitative_constraint": "Specific qualitative dimensions of experience depend on specialized sub-networks rather than an undifferentiated global medium.",
+      "numerical_target": "Selective loss of chromatic discrimination or motion coherence thresholds (> 10°/s appearing as static frames) with preserved acuity and form.",
+      "citations": [
+        "Zeki (1990), Brain",
+        "Zihl et al. (1983), Brain"
+      ],
+      "tags": [
+        "qualia",
+        "lesion",
+        "vision",
+        "modularity"
+      ]
+    },
+    {
+      "id": "CPB-027",
+      "class": "anatomical-access",
+      "title": "Anosognosia & Anton's Syndrome (Unawareness of Deficit)",
+      "finding": "Patients with cortical blindness (Anton's syndrome) or hemiplegia sincerely deny their deficit and confabulate sensory experiences, failing to notice the absence of visual input.",
+      "qualitative_constraint": "The absence of a sensory signal does not automatically appear as 'darkness' or 'nothing' in consciousness; registering absence requires an intact comparative/monitoring loop.",
+      "numerical_target": "Persistent verbal denial and visual confabulation despite chance-level visual discrimination and bilateral occipital lesions.",
+      "citations": [
+        "Anton (1899), Archiv für Psychiatrie",
+        "Prigatano (2010), The Study of Anosognosia"
+      ],
+      "tags": [
+        "metacognition",
+        "lesion",
+        "confabulation"
+      ]
+    },
+    {
+      "id": "CPB-028",
+      "class": "anatomical-access",
+      "title": "Central Lateral Thalamus & Claustrum Switching",
+      "finding": "Small focal lesions or electrical stimulation in the central lateral thalamus (or claustrum/anterior insula region) can rapidly disrupt conscious responsiveness or restore wakefulness and cortical complexity under anesthesia.",
+      "qualitative_constraint": "Global conscious state depends critically on compact subcortical–cortical hub/gating circuits that control corticocortical coupling.",
+      "numerical_target": "50 Hz stimulation of central lateral thalamus restores behavioral arousal and wake-like corticocortical dynamics during continuous propofol/isoflurane anesthesia.",
+      "citations": [
+        "Redinbaugh et al. (2020), Neuron",
+        "Koubeissi et al. (2014), Epilepsy & Behavior",
+        "Schiff (2008), Annals of the New York Academy of Sciences"
+      ],
+      "tags": [
+        "thalamus",
+        "claustrum",
+        "gating",
+        "hub"
+      ]
+    },
+    {
+      "id": "CPB-029",
+      "class": "anatomical-access",
+      "title": "Prosopagnosia & Covert Face Recognition",
+      "finding": "Patients with ventral occipitotemporal (fusiform) lesions lose the conscious ability to recognize familiar faces yet still generate stronger autonomic skin-conductance responses to familiar than unfamiliar faces.",
+      "qualitative_constraint": "Affective/autonomic recognition can operate unconsciously even when conscious object-identity representation is selectively lost.",
+      "numerical_target": "Chance-level explicit face naming paired with significantly elevated electrodermal (SCR) amplitude to familiar vs. unfamiliar faces.",
+      "citations": [
+        "Bauer (1984), Neuropsychologia",
+        "Tranel & Damasio (1985), Science"
+      ],
+      "tags": [
+        "lesion",
+        "unconscious",
+        "recognition",
+        "autonomic"
+      ]
+    },
+    {
+      "id": "CPB-030",
+      "class": "anatomical-access",
+      "title": "Capgras Delusion (Visual Recognition Without Affective Familiarity)",
+      "finding": "The double dissociation of prosopagnosia: patients consciously recognize a loved one's exact visual appearance yet lack the autonomic/affective familiarity signal, concluding the person is an identical impostor.",
+      "qualitative_constraint": "Conscious recognition of identity combines visual representation with an affective familiarity tag; severing the link alters experiential reality.",
+      "numerical_target": "Intact visual face-matching accuracy paired with absent differential skin-conductance response to familiar vs. unfamiliar faces.",
+      "citations": [
+        "Ellis & Young (1990), British Journal of Psychiatry",
+        "Hirstein & Ramachandran (1997), Proceedings of the Royal Society B"
+      ],
+      "tags": [
+        "delusion",
+        "affect",
+        "dissociation",
+        "recognition"
+      ]
+    },
+    {
+      "id": "CPB-031",
+      "class": "anatomical-access",
+      "title": "Somatoparaphrenia (Disownership of One's Own Limb)",
+      "finding": "Right temporoparietal/insular lesions can cause patients to sincerely deny ownership of their own paralyzed left arm and attribute it to someone else, even when visually tracing it to their shoulder.",
+      "qualitative_constraint": "Conscious ownership of body parts requires ongoing multisensory integration; visual evidence alone cannot override broken bodily ownership models.",
+      "numerical_target": "Persistent verbal disownership and reduced autonomic threat response to the contralesional limb, transiently modulated by caloric vestibular stimulation.",
+      "citations": [
+        "Vallar & Ronchi (2009), Experimental Brain Research"
+      ],
+      "tags": [
+        "embodiment",
+        "self-model",
+        "lesion"
+      ]
+    },
+    {
+      "id": "CPB-032",
+      "class": "anatomical-access",
+      "title": "Charles Bonnet Syndrome (Deafferentation Release Hallucinations)",
+      "finding": "Cognitively intact individuals with severe peripheral/ocular vision loss experience vivid, detailed, silent visual hallucinations (faces, landscapes, patterns) driven by spontaneous activity in deprived visual cortex.",
+      "qualitative_constraint": "Sensory cortex deprived of bottom-up input spontaneously generates full-blown perceptual qualia matching the functional specialization of the active area.",
+      "numerical_target": "Hallucination content (e.g., color, faces, objects) maps directly onto spontaneous fMRI bursts in corresponding specialized ventral visual areas (V4, FFA).",
+      "citations": [
+        "ffytche et al. (1998), Nature Neuroscience"
+      ],
+      "tags": [
+        "hallucination",
+        "generative",
+        "qualia",
+        "vision"
+      ]
+    },
+    {
+      "id": "CPB-033",
+      "class": "temporal-binding",
+      "title": "Binocular Rivalry & Bistable Perceptual Dominance",
+      "finding": "When incompatible images are presented to the two eyes, conscious experience does not settle into a blended average; instead it alternates stochastically between mutually exclusive global interpretations.",
+      "qualitative_constraint": "Conscious content exhibits winner-take-all global coherence (attractor-like exclusivity) coupled with adaptation/noise-driven transitions.",
+      "numerical_target": "Right-skewed (gamma or log-normal) dominance dwell-time distributions with coefficient of variation CV ≈ 0.5 and adherence to Levelt's four propositions.",
+      "citations": [
+        "Levelt (1965), On Binocular Rivalry",
+        "Blake & Logothetis (2002), Nature Reviews Neuroscience"
+      ],
+      "tags": [
+        "dynamics",
+        "bistability",
+        "attractors"
+      ]
+    },
+    {
+      "id": "CPB-034",
+      "class": "temporal-binding",
+      "title": "Visual Masking, Attentional Blink & Non-Linear Ignition",
+      "finding": "Near-threshold masked stimuli show a sharp, non-linear bifurcation into conscious report around ~200–300 ms post-stimulus, and reporting a first target induces a ~200–500 ms refractory window (attentional blink) during which a second target is frequently missed.",
+      "qualitative_constraint": "Conscious access behaves like a capacity-limited, non-linear dynamical transition with a finite refractory/integration timescale.",
+      "numerical_target": "Non-linear divergence of late neural activity at ~200–300 ms; attentional blink window peaking around 200–500 ms (lag 2–3).",
+      "citations": [
+        "Sergent et al. (2005), Nature Neuroscience",
+        "Del Cul et al. (2007), PLoS Biology"
+      ],
+      "tags": [
+        "dynamics",
+        "threshold",
+        "ignition",
+        "timescale"
+      ]
+    },
+    {
+      "id": "CPB-035",
+      "class": "temporal-binding",
+      "title": "Cross-Modal Binding & Temporal Integration Windows",
+      "finding": "Features processed in anatomically separated pathways (color, motion, shape, audio) are experienced as a single unified object/event within a bounded temporal window without converging onto a single master anatomical hub.",
+      "qualitative_constraint": "Unity of experience must arise from distributed dynamical coordination rather than localization to a single anatomical point.",
+      "numerical_target": "Simultaneity / temporal binding windows typically spanning ~100–300 ms (with tighter ~20–50 ms order-threshold windows depending on modality).",
+      "citations": [
+        "Treisman (1996), Current Opinion in Neurobiology",
+        "Pöppel (1997), Trends in Cognitive Sciences",
+        "VanRullen (2016), Trends in Cognitive Sciences"
+      ],
+      "tags": [
+        "binding",
+        "unity",
+        "timescale"
+      ]
+    },
+    {
+      "id": "CPB-036",
+      "class": "temporal-binding",
+      "title": "Inattentional Blindness & Change Blindness",
+      "finding": "Salient unexpected objects (e.g., a person in a gorilla suit) or large scene changes in plain sight frequently go completely unnoticed when attention is directed elsewhere.",
+      "qualitative_constraint": "Conscious experience is not a high-resolution internal mirror of the full sensory array; detailed access is sparse and attentionally gated.",
+      "numerical_target": "Roughly 40–50% miss rate for salient unexpected events under high perceptual load; multi-second detection delays for large flicker-separated scene changes.",
+      "citations": [
+        "Simons & Chabris (1999), Perception",
+        "Rensink et al. (1997), Psychological Science"
+      ],
+      "tags": [
+        "attention",
+        "gating",
+        "capacity"
+      ]
+    },
+    {
+      "id": "CPB-037",
+      "class": "temporal-binding",
+      "title": "Postdiction & Backward Temporal Effects (Color Phi, Flash-Lag, Cutaneous Rabbit)",
+      "finding": "A sensory event occurring later (within ~80–150 ms) retroactively alters the conscious perception of an earlier event's position, color, or trajectory.",
+      "qualitative_constraint": "Conscious experience is constructed over a finite retrospective integration window rather than updating instantaneously point-by-point.",
+      "numerical_target": "Retroactive perceptual modulation window of ~80–150 ms across visual (color phi, flash-lag) and tactile (cutaneous rabbit) paradigms.",
+      "citations": [
+        "Kolers & von Grünau (1976), Vision Research",
+        "Eagleman & Sejnowski (2000), Science",
+        "Herzog et al. (2016), PLoS Biology"
+      ],
+      "tags": [
+        "time",
+        "postdiction",
+        "integration-window"
+      ]
+    },
+    {
+      "id": "CPB-038",
+      "class": "temporal-binding",
+      "title": "Continuous Flash Suppression (CFS) & Breakthrough Dynamics",
+      "finding": "High-contrast dynamic Mondrian masks flashed to one eye at ~10 Hz suppress a static image in the other eye from conscious awareness for seconds to tens of seconds, with breakthrough time sensitive to stimulus familiarity and salience.",
+      "qualitative_constraint": "Strong competitive suppression can keep high-level visual stimuli unconscious for extended periods while allowing gradual or abrupt threshold breakthrough.",
+      "numerical_target": "Suppression durations of ~2–30+ seconds under ~10 Hz Mondrian flashing, with systematic breaking-CFS latency differences across stimulus categories.",
+      "citations": [
+        "Tsuchiya & Koch (2005), Nature Neuroscience",
+        "Stein et al. (2011), Frontiers in Human Neuroscience"
+      ],
+      "tags": [
+        "suppression",
+        "threshold",
+        "rivalry"
+      ]
+    },
+    {
+      "id": "CPB-039",
+      "class": "temporal-binding",
+      "title": "Pre-Stimulus Oscillatory Phase & Power Gating",
+      "finding": "Whether an identical near-threshold visual or tactile stimulus is consciously perceived depends systematically on the instantaneous phase and amplitude of ongoing pre-stimulus alpha/theta (~7–12 Hz) oscillations.",
+      "qualitative_constraint": "Conscious access is dynamically modulated by the brain's ongoing endogenous field state, not solely by stimulus-driven feedforward input.",
+      "numerical_target": "Detection probability varies by ~10–20% across opposite phases of pre-stimulus ~7–12 Hz oscillations on physically identical trials.",
+      "citations": [
+        "Busch et al. (2009), Journal of Neuroscience",
+        "Mathewson et al. (2009), Journal of Neuroscience"
+      ],
+      "tags": [
+        "oscillations",
+        "gating",
+        "field-dynamics"
+      ]
+    },
+    {
+      "id": "CPB-040",
+      "class": "temporal-binding",
+      "title": "No-Report Paradigms (NCC vs. Report Confound)",
+      "finding": "Tracking conscious percepts via objective reflexes (e.g., optokinetic nystagmus or pupil size during binocular rivalry) rather than button presses markedly reduces prefrontal activation while preserving posterior sensory correlates.",
+      "qualitative_constraint": "A theory must separate the neural basis of phenomenal experience itself from the executive/motor machinery required to report it.",
+      "numerical_target": "Significant attenuation of dorsolateral prefrontal BOLD/ERP signals during no-report vs. report binocular rivalry despite identical perceptual switches.",
+      "citations": [
+        "Frässle et al. (2014), Current Biology",
+        "Tsuchiya et al. (2015), Trends in Cognitive Sciences"
+      ],
+      "tags": [
+        "ncc",
+        "methodology",
+        "report-confound"
+      ]
+    },
+    {
+      "id": "CPB-041",
+      "class": "temporal-binding",
+      "title": "Chronostasis (Stopped-Clock Illusion)",
+      "finding": "Immediately after making a rapid eye movement (saccade) to a ticking clock, the first perceived second appears subjectively elongated, as if the clock hand paused.",
+      "qualitative_constraint": "Subjective time perception is retroactively back-dated across saccadic gaps to maintain an illusion of continuous visual experience.",
+      "numerical_target": "Subjective overestimation of post-saccadic target duration by ~50–120 ms, scaling linearly with preceding saccade duration.",
+      "citations": [
+        "Yarrow et al. (2001), Nature"
+      ],
+      "tags": [
+        "time",
+        "postdiction",
+        "saccades",
+        "illusion"
+      ]
+    },
+    {
+      "id": "CPB-042",
+      "class": "temporal-binding",
+      "title": "Saccadic Suppression & Trans-Saccadic Stability",
+      "finding": "Humans execute ~3 ballistic eye movements per second sweeping images across the retina at up to 500°/s, yet conscious vision experiences a stable, continuous world with neither motion smear nor darkness.",
+      "qualitative_constraint": "Conscious perception actively predicts, cancels self-generated sensory motion via corollary discharge, and stitches discrete samples into a stable world-model.",
+      "numerical_target": "Luminance contrast sensitivity drops by ~0.5–1.0 log units during ~30–80 ms saccades while trans-saccadic world stability is preserved.",
+      "citations": [
+        "Ross et al. (2001), Trends in Neurosciences",
+        "Wurtz (2008), Vision Research"
+      ],
+      "tags": [
+        "vision",
+        "stability",
+        "corollary-discharge",
+        "time"
+      ]
+    },
+    {
+      "id": "CPB-043",
+      "class": "temporal-binding",
+      "title": "Motion-Induced Blindness (MIB) & Troxler Fading",
+      "finding": "Bright, high-contrast stationary targets disappear completely from conscious awareness for seconds at a time when surrounded by a coherently moving pattern (MIB) or during steady peripheral fixation (Troxler fading), despite unchanged retinal input.",
+      "qualitative_constraint": "Sustained sensory input does not guarantee sustained conscious presence; competitive perceptual grouping and adaptation can actively suppress salient stimuli.",
+      "numerical_target": "Repeated stochastic disappearances lasting ~1–10 s for high-contrast peripheral targets under coherent global mask motion.",
+      "citations": [
+        "Bonneh et al. (2001), Nature"
+      ],
+      "tags": [
+        "suppression",
+        "vision",
+        "bistability",
+        "dynamics"
+      ]
+    },
+    {
+      "id": "CPB-044",
+      "class": "temporal-binding",
+      "title": "Subjective Time Dilation (Oddball Effect & High-Arousal Recall)",
+      "finding": "An unexpected oddball stimulus in a repeated train is experienced as substantially longer than physically identical standards, whereas high-fear events inflate retrospective duration estimates without raising perceptual flicker-fusion resolution.",
+      "qualitative_constraint": "Felt duration tracks information/prediction-error density and memory encoding rather than an internal constant-rate physical clock.",
+      "numerical_target": "Oddball stimuli judged ~20–50% longer in duration than standards; retrospective free-fall duration overestimated by ~36% with no increase in critical flicker fusion.",
+      "citations": [
+        "Tse et al. (2004), Perception & Psychophysics",
+        "Stetson et al. (2007), PLoS ONE"
+      ],
+      "tags": [
+        "time",
+        "prediction-error",
+        "arousal",
+        "memory"
+      ]
+    },
+    {
+      "id": "CPB-045",
+      "class": "perceptual-qualia",
+      "title": "Filling-In of the Retinal Blind Spot & Scotomas",
+      "finding": "The ~5° retinal blind spot (where no photoreceptors exist) is never experienced as an empty hole; conscious vision seamlessly interpolates surrounding color, brightness, and texture across the gap.",
+      "qualitative_constraint": "Conscious visual space is a continuous inferred surface/field, not a raw sensor bitmap.",
+      "numerical_target": "Perceptual completion across the ~5° × 7° optic disc blind spot, accompanied by filling-in neuronal responses in V1/V2.",
+      "citations": [
+        "Ramachandran (1992), Scientific American",
+        "Komatsu (2006), Nature Reviews Neuroscience"
+      ],
+      "tags": [
+        "filling-in",
+        "generative",
+        "vision",
+        "qualia"
+      ]
+    },
+    {
+      "id": "CPB-046",
+      "class": "perceptual-qualia",
+      "title": "Cross-Modal Illusions (McGurk Effect & Sound-Induced Flash)",
+      "finding": "Pairing an auditory phoneme /ba/ with visual lip movements /ga/ produces the fused conscious percept /da/ (McGurk effect); pairing one visual flash with two rapid beeps produces the conscious illusion of two flashes.",
+      "qualitative_constraint": "Primary sensory qualia are not isolated unimodal readouts—cross-modal causal inference directly alters what is consciously seen and heard.",
+      "numerical_target": "Illusory second flash reported on > 60–80% of 1-flash/2-beep trials within ~100 ms; high-rate fused percepts in McGurk audiovisual conflict.",
+      "citations": [
+        "McGurk & MacDonald (1976), Nature",
+        "Shams et al. (2000), Nature"
+      ],
+      "tags": [
+        "cross-modal",
+        "illusion",
+        "inference",
+        "qualia"
+      ]
+    },
+    {
+      "id": "CPB-047",
+      "class": "perceptual-qualia",
+      "title": "Synesthesia (Stable Cross-Modal Qualia Coupling)",
+      "finding": "In synesthesia, stimulation of one modality or concept (e.g., graphemes, musical pitch) involuntarily and consistently evokes a specific secondary quale (e.g., color or spatial form) that remains stable over years.",
+      "qualitative_constraint": "Qualitative character is not strictly locked to peripheral receptor type; altered cross-network coupling reliably binds atypical qualia to stimuli.",
+      "numerical_target": "Test-retest color-matching consistency > 90% over months/years in grapheme-color synesthetes vs. ~20–40% in non-synesthete controls.",
+      "citations": [
+        "Cytowic (2002), Synesthesia",
+        "Ward (2013), Annual Review of Psychology"
+      ],
+      "tags": [
+        "qualia",
+        "cross-modal",
+        "coupling"
+      ]
+    },
+    {
+      "id": "CPB-048",
+      "class": "perceptual-qualia",
+      "title": "Aphantasia & Hyperphantasia (Voluntary Imagery Spectrum)",
+      "finding": "Individuals with congenital aphantasia report complete absence of voluntary visual imagery (and lack imagery-driven priming in binocular rivalry or pupillary light responses to imagined brightness) while maintaining normal visual perception.",
+      "qualitative_constraint": "Top-down endogenous sensory simulation and bottom-up perceptual consciousness are separable capacities that vary dramatically across healthy conscious humans.",
+      "numerical_target": "Near-zero imagery priming effect on subsequent binocular rivalry dominance in aphantasia vs. robust priming (~60–75% bias) in typical imagers.",
+      "citations": [
+        "Zeman et al. (2015), Cortex",
+        "Keogh & Pearson (2018), Cortex"
+      ],
+      "tags": [
+        "imagery",
+        "individual-differences",
+        "simulation"
+      ]
+    },
+    {
+      "id": "CPB-049",
+      "class": "perceptual-qualia",
+      "title": "Phantom Limbs & Mirror-Box Resolution",
+      "finding": "Amputees vividly experience posture, movement, and pain in an absent limb; providing congruent visual feedback via a mirror box can rapidly relieve phantom clenching and pain.",
+      "qualitative_constraint": "Bodily qualia and pain are generated by central body-model dynamics and sensorimotor prediction loops, not solely by peripheral afferent signals.",
+      "numerical_target": "Phantom sensations occur in ~60–80% of amputees; mirror-box visual feedback produces rapid, measurable reductions in phantom spasm and pain scores.",
+      "citations": [
+        "Ramachandran & Hirstein (1998), Brain"
+      ],
+      "tags": [
+        "embodiment",
+        "pain",
+        "body-model",
+        "qualia"
+      ]
+    },
+    {
+      "id": "CPB-050",
+      "class": "perceptual-qualia",
+      "title": "Color Constancy & Bistable Qualia Space (The Dress)",
+      "finding": "Perceived color tracks inferred surface reflectance under global illumination rather than local retinal wavelength; ambiguous illumination cues (e.g., 'The Dress') split observers into stable, mutually exclusive color qualia (blue/black vs. white/gold).",
+      "qualitative_constraint": "Qualia occupy a relational, globally inferred space where high-level scene priors determine local phenomenal appearance.",
+      "numerical_target": "Bimodal population split in matched chromaticity along the daylight axis (blue/black vs. white/gold) for identical pixel RGB values.",
+      "citations": [
+        "Land (1977), Scientific American",
+        "Brainard & Hurlbert (2015), Current Biology"
+      ],
+      "tags": [
+        "qualia",
+        "relational",
+        "color",
+        "inference"
+      ]
+    },
+    {
+      "id": "CPB-051",
+      "class": "perceptual-qualia",
+      "title": "Hollow-Mask Illusion (Prior Dominance Over Stereo Depth)",
+      "finding": "A concave hollow face mask is irresistibly experienced as a normal convex face despite strong binocular stereo cues—and patients with schizophrenia are markedly less susceptible, seeing the true concavity.",
+      "qualitative_constraint": "Conscious perception reflects a weighted balance between top-down structural priors and bottom-up sensory evidence; altering prior precision changes raw visual qualia.",
+      "numerical_target": "Healthy observers perceive convexity on > 90% of hollow-mask viewing trials, whereas schizophrenia patients show significantly reduced illusion rates (~20–50%).",
+      "citations": [
+        "Gregory (1970), The Intelligent Eye",
+        "Schneider et al. (2002), Schizophrenia Research"
+      ],
+      "tags": [
+        "illusion",
+        "priors",
+        "vision",
+        "psychosis"
+      ]
+    },
+    {
+      "id": "CPB-052",
+      "class": "perceptual-qualia",
+      "title": "Perceptual Adaptation & Negative Aftereffects (Waterfall / Tilt / Color)",
+      "finding": "Sustained exposure to constant motion, orientation, color, or face geometry causes a subsequent neutral stimulus to vividly appear moving or shifted in the opposite direction.",
+      "qualitative_constraint": "Qualia are encoded as dynamic deviations from an continuously recalibrating neural baseline (norm-based / opponent relational coding).",
+      "numerical_target": "Illusory opposite-direction motion aftereffect lasting ~5–30 s after ~30–60 s adaptation, accompanied by rebound firing in MT/V5.",
+      "citations": [
+        "Anstis et al. (1998), Trends in Cognitive Sciences",
+        "Webster (2015), Annual Review of Vision Science"
+      ],
+      "tags": [
+        "adaptation",
+        "qualia",
+        "relational",
+        "opponent"
+      ]
+    },
+    {
+      "id": "CPB-053",
+      "class": "perceptual-qualia",
+      "title": "Inverting-Prism Visuomotor & Spatial Recalibration",
+      "finding": "Wearing left–right or up–down inverting goggles continuously for days leads to rapid visuomotor recovery and partial recalibration of felt spatial orientation, demonstrating sensorimotor plasticity of experienced space.",
+      "qualitative_constraint": "Experienced spatial geometry is coupled to action-perception contingencies rather than fixed strictly by retinal anatomy.",
+      "numerical_target": "Substantial recovery of reaching/navigation accuracy within 4–10 days of continuous prism wear, with measurable neural remapping in parietal/visual areas.",
+      "citations": [
+        "Kohler (1964), Psychological Issues",
+        "Linden et al. (1999), Perception"
+      ],
+      "tags": [
+        "space",
+        "plasticity",
+        "sensorimotor",
+        "qualia"
+      ]
+    },
+    {
+      "id": "CPB-054",
+      "class": "perceptual-qualia",
+      "title": "Bistable Figures & Auditory Streaming (Necker Cube, Rubin Vase, ABA-)",
+      "finding": "Unchanging ambiguous visual figures (Necker cube, Rubin vase) and repeating auditory tone triplets (ABA-) flip spontaneously between discrete global perceptual organizations across modalities.",
+      "qualitative_constraint": "Multi-stable discrete switching is a domain-general dynamical principle of conscious organization, not an artifact of binocular eye competition.",
+      "numerical_target": "Gamma/log-normal phase-duration distributions (CV ≈ 0.5) across both visual bistable figures and auditory streaming.",
+      "citations": [
+        "Leopold & Logothetis (1999), Trends in Cognitive Sciences",
+        "Bregman (1990), Auditory Scene Analysis"
+      ],
+      "tags": [
+        "bistability",
+        "audition",
+        "vision",
+        "attractors"
+      ]
+    },
+    {
+      "id": "CPB-055",
+      "class": "affect-valence",
+      "title": "Pain Asymbolia (Sensory–Affective Dissociation)",
+      "finding": "Patients with insular/anterior cingulate lesions accurately identify and localize noxious stimuli as 'pain' yet report complete indifference, zero suffering, and no withdrawal urgency.",
+      "qualitative_constraint": "A theory of consciousness must explain felt valence (why experiences feel good or bad) as distinct from mere sensory-discriminative information.",
+      "numerical_target": "Intact nociceptive detection and localization thresholds paired with absent affective unpleasantness ratings and defensive withdrawal.",
+      "citations": [
+        "Berthier et al. (1988), Annals of Neurology",
+        "Grahek (2007), Feeling Pain and Being in Pain"
+      ],
+      "tags": [
+        "valence",
+        "pain",
+        "dissociation",
+        "affect"
+      ]
+    },
+    {
+      "id": "CPB-056",
+      "class": "affect-valence",
+      "title": "Placebo & Nocebo Analgesia (Top-Down Valence Modulation)",
+      "finding": "Contextual expectations alone produce measurable reductions (placebo) or amplifications (nocebo) of felt pain, accompanied by descending endogenous opioid/cannabinoid modulation all the way to the spinal dorsal horn.",
+      "qualitative_constraint": "High-level cognitive priors directly reshape raw affective qualia rather than merely biasing post-hoc verbal reports.",
+      "numerical_target": "Reproducible ~20–35% subjective pain reduction and significant fMRI attenuation in insula/ACC/thalamus under placebo cues, reversible by naloxone.",
+      "citations": [
+        "Wager et al. (2004), Science",
+        "Colloca & Barsky (2020), New England Journal of Medicine"
+      ],
+      "tags": [
+        "valence",
+        "pain",
+        "priors",
+        "top-down"
+      ]
+    },
+    {
+      "id": "CPB-057",
+      "class": "affect-valence",
+      "title": "Homeostatic Imperatives & Core Valence (Air Hunger, Thirst)",
+      "finding": "Deviations from physiological viability setpoints—such as rising CO₂ (air hunger), dehydration, or thermoregulatory stress—generate urgent, attention-commanding affective feelings mediated by brainstem–insula–cingulate circuits.",
+      "qualitative_constraint": "Connects raw phenomenal valence to homeostatic/viability regulation in embodied agents.",
+      "numerical_target": "Sharp monotonic rise in subjective air-hunger ratings with small end-tidal PCO₂ increases (+3 to +10 mmHg) coupled to anterior insula activation.",
+      "citations": [
+        "Craig (2002), Nature Reviews Neuroscience",
+        "Damasio & Carvalho (2013), Nature Reviews Neuroscience"
+      ],
+      "tags": [
+        "valence",
+        "homeostasis",
+        "interoception",
+        "affect"
+      ]
+    },
+    {
+      "id": "CPB-058",
+      "class": "affect-valence",
+      "title": "Hedonic Adaptation & Affective Contrast",
+      "finding": "Felt pleasure and displeasure rapidly adapt toward baseline under constant conditions and track rate-of-change / prediction error relative to expectations rather than static absolute levels.",
+      "qualitative_constraint": "Affective consciousness operates primarily as a differential/error-tracking signal over shifting reference states.",
+      "numerical_target": "Exponential-like decay of subjective affective intensity under sustained constant positive/negative stimuli; sharp contrast rebound upon offset.",
+      "citations": [
+        "Frederick & Loewenstein (1999), Well-Being: The Foundations of Hedonic Psychology",
+        "Solms (2021), The Hidden Spring"
+      ],
+      "tags": [
+        "valence",
+        "adaptation",
+        "prediction-error"
+      ]
+    },
+    {
+      "id": "CPB-059",
+      "class": "affect-valence",
+      "title": "Thermal Grill Illusion (Paradoxical Central Pain)",
+      "finding": "Placing a hand on interlaced harmless warm (~40°C) and cool (~20°C) bars produces an intense, unmistakable burning-pain quale without activating tissue-damage thresholds.",
+      "qualitative_constraint": "Pain qualia can be synthesized purely by central pattern disinhibition (cool-inhibition of nociceptive projection neurons), independent of peripheral injury.",
+      "numerical_target": "Pain intensity ratings comparable to noxious > 46°C heat produced by non-noxious 20°C + 40°C interlaced bars.",
+      "citations": [
+        "Craig & Bushnell (1994), Science"
+      ],
+      "tags": [
+        "pain",
+        "illusion",
+        "valence",
+        "central-integration"
+      ]
+    },
+    {
+      "id": "CPB-060",
+      "class": "affect-valence",
+      "title": "Wanting vs. Liking Dissociation & Anhedonia",
+      "finding": "Mesolimbic dopaminergic incentive salience ('wanting' / compulsive motivational pull) dissociates cleanly from opioid/endocannabinoid hedonic impact ('liking' / felt pleasure).",
+      "qualitative_constraint": "Motivational drive to pursue an outcome and the conscious hedonic pleasure of experiencing it are distinct neural and phenomenal axes.",
+      "numerical_target": "Dopamine depletion abolishes effortful pursuit while leaving hedonic orofacial 'liking' reactions intact; conversely, addiction elevates wanting without increasing liking.",
+      "citations": [
+        "Berridge & Robinson (2003), Trends in Neurosciences",
+        "Treadway & Zald (2011), Neuroscience & Biobehavioral Reviews"
+      ],
+      "tags": [
+        "valence",
+        "motivation",
+        "pleasure",
+        "dissociation"
+      ]
+    },
+    {
+      "id": "CPB-061",
+      "class": "affect-valence",
+      "title": "Musical Frisson & Specific Musical Anhedonia",
+      "finding": "Abstract musical expectation-and-resolution triggers intense peak pleasure and autonomic chills in most listeners, yet ~3–5% of healthy people have specific musical anhedonia (normal pitch perception, normal monetary reward, zero pleasure from music).",
+      "qualitative_constraint": "Valence can arise from pure abstract temporal prediction-error dynamics, and depends on selective coupling between sensory-predictive cortex and reward networks.",
+      "numerical_target": "Reduced functional connectivity between auditory cortex and ventral striatum (NAcc) in ~3–5% musical-anhedonia subgroup despite normal monetary reward responses.",
+      "citations": [
+        "Salimpoor et al. (2011), Nature Neuroscience",
+        "Mas-Herrero et al. (2014), Current Biology"
+      ],
+      "tags": [
+        "valence",
+        "prediction-error",
+        "music",
+        "dissociation"
+      ]
+    },
+    {
+      "id": "CPB-062",
+      "class": "affect-valence",
+      "title": "Congenital Insensitivity to Pain (SCN9A) vs. Emotional Suffering",
+      "finding": "Loss-of-function mutations in the Nav1.7 sodium channel (SCN9A) abolish physical pain qualia from birth while preserving non-nociceptive touch, temperature, and full emotional suffering/empathy.",
+      "qualitative_constraint": "Physical pain and emotional suffering share affective circuitry yet are independently gated at the input/modality level.",
+      "numerical_target": "Complete absence of physical pain sensation across noxious thermal/mechanical thresholds with intact tactile detection and affective distress.",
+      "citations": [
+        "Cox et al. (2006), Nature"
+      ],
+      "tags": [
+        "pain",
+        "valence",
+        "genetics",
+        "dissociation"
+      ]
+    },
+    {
+      "id": "CPB-063",
+      "class": "self-metacognition",
+      "title": "Body Ownership Illusions (Rubber Hand & Full-Body)",
+      "finding": "Synchronous visuotactile stimulation rapidly shifts felt body ownership onto a rubber hand or virtual body, inducing measurable proprioceptive drift and autonomic threat responses when the fake limb is threatened.",
+      "qualitative_constraint": "The experienced boundary of the self is an actively inferred, plastic dynamical construct rather than a fixed anatomical boundary.",
+      "numerical_target": "Significant proprioceptive drift (typically 1–4 cm) and elevated skin conductance response to threat under synchronous vs. asynchronous stroking.",
+      "citations": [
+        "Botvinick & Cohen (1998), Nature",
+        "Ehrsson (2007), Science"
+      ],
+      "tags": [
+        "self-model",
+        "embodiment",
+        "inference"
+      ]
+    },
+    {
+      "id": "CPB-064",
+      "class": "self-metacognition",
+      "title": "Lucid Dreaming (Metacognitive Re-Entry in REM)",
+      "finding": "Subjects remain in physiologically verified REM sleep while regaining reflective awareness that they are dreaming and communicating via pre-arranged left–right eye movement signals.",
+      "qualitative_constraint": "A theory must distinguish first-order phenomenal experience (ordinary dreaming) from second-order reflective awareness (meta-awareness / awareness of awareness).",
+      "numerical_target": "Volitional ocular signaling during polysomnographically verified REM sleep, accompanied by elevated frontopolar/gamma-band metacognitive correlates.",
+      "citations": [
+        "Voss et al. (2009), Sleep",
+        "Baird et al. (2019), Neuroscience & Biobehavioral Reviews"
+      ],
+      "tags": [
+        "metacognition",
+        "dreaming",
+        "rem"
+      ]
+    },
+    {
+      "id": "CPB-065",
+      "class": "self-metacognition",
+      "title": "Sense-of-Agency Dissociations (Anarchic Hand & Intentional Binding)",
+      "finding": "Purposeful motor actions can execute without felt agency (anarchic hand syndrome), while in healthy voluntary action the perceived interval between action and sensory outcome compresses (intentional binding).",
+      "qualitative_constraint": "Causal motor execution and the subjective experience of willing/agency are separable processes that must be distinguished in any model of volition.",
+      "numerical_target": "Perceptual temporal attraction of action and outcome by ~50–150 ms in voluntary vs. involuntary (TMS-induced) movements.",
+      "citations": [
+        "Marchetti & Della Sala (1998), Cognitive Neuropsychiatry",
+        "Haggard (2017), Nature Reviews Neuroscience"
+      ],
+      "tags": [
+        "agency",
+        "volition",
+        "timing"
+      ]
+    },
+    {
+      "id": "CPB-066",
+      "class": "self-metacognition",
+      "title": "Dense Anterograde Amnesia (Consciousness Without Episodic Memory)",
+      "finding": "Bilateral medial temporal / hippocampal damage (e.g., Patient HM, Clive Wearing) abolishes forming new episodic memories beyond ~30 seconds yet preserves vivid moment-to-moment conscious awareness, affect, and immediate perception.",
+      "qualitative_constraint": "Long-term autobiographical/episodic memory consolidation is not required for rich ongoing conscious experience.",
+      "numerical_target": "Intact working-memory/immediate perceptual span (~15–30 s) and normal wakeful awareness despite near-zero delayed episodic recall.",
+      "citations": [
+        "Scoville & Milner (1957), Journal of Neurology, Neurosurgery & Psychiatry",
+        "Corkin (2002), Nature Reviews Neuroscience"
+      ],
+      "tags": [
+        "memory",
+        "self-model",
+        "lesion"
+      ]
+    },
+    {
+      "id": "CPB-067",
+      "class": "self-metacognition",
+      "title": "Confidence–Accuracy Dissociation (Meta-d' vs. d')",
+      "finding": "Metacognitive efficiency—how well subjective confidence tracks objective accuracy (meta-d' / d')—can be selectively altered by prefrontal TMS/lesions or task framing while first-order perceptual sensitivity (d') stays constant.",
+      "qualitative_constraint": "First-order perceptual discrimination and second-order introspective monitoring are quantitatively separable layers.",
+      "numerical_target": "Selective reduction in metacognitive efficiency (M-ratio = meta-d' / d') after anterior prefrontal perturbation at matched first-order d'.",
+      "citations": [
+        "Maniscalco & Lau (2012), Consciousness and Cognition",
+        "Fleming & Lau (2014), Frontiers in Human Neuroscience"
+      ],
+      "tags": [
+        "metacognition",
+        "confidence",
+        "dissociation"
+      ]
+    },
+    {
+      "id": "CPB-068",
+      "class": "self-metacognition",
+      "title": "Out-of-Body Experiences & TPJ Perspective Shifting",
+      "finding": "Direct electrical stimulation or focal pathology at the right temporoparietal junction (TPJ) induces vivid disembodied perspective shifts (experiencing one's viewpoint from outside/above one's physical body).",
+      "qualitative_constraint": "The spatial origin of the first-person perspective ('where I am located') is an actively computed multisensory coordinate frame, not a trivial given.",
+      "numerical_target": "Reproducible illusory self-location displacement and vestibular-visual decoupling during right TPJ cortical stimulation.",
+      "citations": [
+        "Blanke et al. (2002), Nature",
+        "Blanke et al. (2004), Brain"
+      ],
+      "tags": [
+        "perspective",
+        "self-model",
+        "embodiment",
+        "stimulation"
+      ]
+    },
+    {
+      "id": "CPB-069",
+      "class": "self-metacognition",
+      "title": "Choice Blindness & Post-Hoc Narrative Confabulation",
+      "finding": "When an item a participant just chose (e.g., a face or jam flavor) is covertly swapped with the rejected alternative, most participants fail to detect the swap and fluently explain why they 'preferred' the unchosen option.",
+      "qualitative_constraint": "Introspective access to the causes of our own decisions is heavily reconstructive rather than a transparent readout of underlying decision dynamics.",
+      "numerical_target": "Detection rate of covert choice swaps is only ~20–30% on immediate inspection, with confabulated justifications indistinguishable in confidence/detail from genuine ones.",
+      "citations": [
+        "Johansson et al. (2005), Science"
+      ],
+      "tags": [
+        "introspection",
+        "confabulation",
+        "agency",
+        "self-model"
+      ]
+    },
+    {
+      "id": "CPB-070",
+      "class": "self-metacognition",
+      "title": "Inner Speech, Thought Insertion & Corollary Discharge",
+      "finding": "Disruptions in predictive corollary discharge during self-generated inner speech can cause one's own thoughts to be consciously experienced as external voices or 'inserted thoughts'.",
+      "qualitative_constraint": "The felt sense of 'mineness' of a thought depends on active predictive tagging (efference copy), not merely on the thought occurring inside one's skull.",
+      "numerical_target": "Attenuated N1 auditory suppression during self-generated vocalization/inner speech in patients experiencing auditory verbal hallucinations.",
+      "citations": [
+        "Ford & Mathalon (2005), Schizophrenia Bulletin",
+        "Alderson-Day & Fernyhough (2015), Psychological Bulletin"
+      ],
+      "tags": [
+        "agency",
+        "inner-speech",
+        "prediction",
+        "hallucination"
+      ]
+    },
+    {
+      "id": "CPB-071",
+      "class": "self-metacognition",
+      "title": "Flow States & Effortless Absorption",
+      "finding": "High-skill, high-challenge task absorption produces intense conscious clarity and seamless action coupled with suppressed default-mode self-referential monitoring and compressed time perception.",
+      "qualitative_constraint": "Peak conscious engagement can occur with *reduced* narrative self-monitoring—separating lucid task-awareness from self-referential rumination.",
+      "numerical_target": "Decreased medial prefrontal cortex (mPFC/DMN) activity paired with elevated task-network efficiency and reduced subjective time/self-consciousness scores.",
+      "citations": [
+        "Csikszentmihalyi (1990), Flow",
+        "Ulrich et al. (2014), Social Cognitive and Affective Neuroscience"
+      ],
+      "tags": [
+        "flow",
+        "self-model",
+        "attention",
+        "time"
+      ]
+    },
+    {
+      "id": "CPB-072",
+      "class": "self-metacognition",
+      "title": "Tip-of-the-Tongue (TOT) & Epistemic Feelings",
+      "finding": "People reliably experience a distinct, compelling conscious feeling of imminent recall ('tip-of-the-tongue')—often knowing initial letters or syllable count—before the target word itself reaches awareness.",
+      "qualitative_constraint": "Metacognitive monitoring generates its own distinct epistemic qualia (certainty, familiarity, imminent-retrieval) separate from the content being monitored.",
+      "numerical_target": "Correct partial feature recall (first letter / syllable count) significantly above chance (~50–70%) during TOT states, predicting subsequent resolution.",
+      "citations": [
+        "Brown & McNeill (1966), Journal of Verbal Learning and Verbal Behavior",
+        "Schwartz & Metcalfe (2011), Memory & Cognition"
+      ],
+      "tags": [
+        "metacognition",
+        "epistemic",
+        "memory",
+        "qualia"
+      ]
+    },
+    {
+      "id": "CPB-073",
+      "class": "psychiatric-boundary",
+      "title": "Aberrant Salience & Precision-Weighting in Psychosis",
+      "finding": "Dysregulated dopaminergic/prediction-error signaling assigns intense felt meaning and salience to neutral sensory events, reshaping perceptual experience and belief formation.",
+      "qualitative_constraint": "The felt 'meaningfulness' or reality-status of a percept is an actively computed precision/salience variable that can be globally miscalibrated.",
+      "numerical_target": "Elevated aberrant salience inventory scores and altered prediction-error BOLD signaling in ventral striatum/insula correlating with delusion severity.",
+      "citations": [
+        "Kapur (2003), American Journal of Psychiatry",
+        "Corlett et al. (2019), Trends in Cognitive Sciences"
+      ],
+      "tags": [
+        "salience",
+        "psychosis",
+        "prediction-error",
+        "priors"
+      ]
+    },
+    {
+      "id": "CPB-074",
+      "class": "psychiatric-boundary",
+      "title": "OCD 'Not-Just-Right' Experience (Felt Error Without Belief)",
+      "finding": "In obsessive-compulsive disorder, patients experience a persistent, distressing conscious feeling of incompleteness or error ('not just right') even while explicitly knowing a task (e.g., locking a door) is done.",
+      "qualitative_constraint": "Affective error-closure signals (felt certainty/completion) operate independently of explicit propositional knowledge.",
+      "numerical_target": "Enhanced error-related negativity (ERN) amplitude in ACC even on correct trials, correlating with compulsive checking and NJRE ratings.",
+      "citations": [
+        "Coles et al. (2003), Behaviour Research and Therapy",
+        "Endrass & Ullsperger (2014), Neuroscience & Biobehavioral Reviews"
+      ],
+      "tags": [
+        "metacognition",
+        "error-signal",
+        "affect",
+        "dissociation"
+      ]
+    },
+    {
+      "id": "CPB-075",
+      "class": "psychiatric-boundary",
+      "title": "Visual Snow Syndrome & Tinnitus (Phantom Sensory Gain)",
+      "finding": "Individuals perceive continuous, unremitting visual static across the entire visual field (visual snow) or ringing tones (tinnitus) in total darkness/silence, driven by central thalamocortical hyperexcitability.",
+      "qualitative_constraint": "Baseline conscious sensory fields reflect central gain and noise-floor regulation; misregulated thalamocortical loops render internal noise as persistent qualia.",
+      "numerical_target": "Hypermetabolism in lingual gyrus (visual snow) and thalamocortical dysrhythmia (elevated theta-gamma coupling in tinnitus) without peripheral receptor pathology.",
+      "citations": [
+        "Schankin et al. (2014), Brain",
+        "Eggermont & Roberts (2004), Trends in Neurosciences"
+      ],
+      "tags": [
+        "noise-floor",
+        "thalamocortical",
+        "qualia",
+        "gain"
+      ]
+    },
+    {
+      "id": "CPB-076",
+      "class": "psychiatric-boundary",
+      "title": "Cotard's Syndrome (Nihilistic Loss of Felt Aliveness)",
+      "finding": "Severe disruption of interoceptive-affective and insular-frontal networks leads patients to sincerely believe they are dead, rotting, or missing internal organs despite intact basic perception.",
+      "qualitative_constraint": "Even the background feeling of 'being alive and existing' is an active interoceptive-affective construct that can be selectively abolished.",
+      "numerical_target": "Marked fronto-parietal and insular hypometabolism (FDG-PET) in severe Cotard's cases, normalizing upon clinical recovery.",
+      "citations": [
+        "Berrios & Luque (1995), Comprehensive Psychiatry",
+        "Charland-Verville et al. (2013), Cortex"
+      ],
+      "tags": [
+        "interoception",
+        "self-model",
+        "delusion",
+        "affect"
+      ]
+    },
+    {
+      "id": "CPB-077",
+      "class": "psychiatric-boundary",
+      "title": "Somnambulism & REM Sleep Behavior Disorder (Complex Action in Sleep)",
+      "finding": "Sleepwalkers execute complex, goal-directed behaviors during NREM slow-wave sleep with little or no recall, while RBD patients physically enact vivid REM dreams when brainstem motor atonia fails.",
+      "qualitative_constraint": "Complex sensorimotor behavior can execute either with dissociated/minimal wakeful awareness (NREM) or driven entirely by endogenous dream worlds (REM).",
+      "numerical_target": "Coexistence of localized wake-like motor/cingulate activation alongside delta slow-wave activity in frontoparietal association cortex during somnambulism.",
+      "citations": [
+        "Zadra et al. (2013), Lancet Neurology",
+        "Schenck et al. (1986), Sleep"
+      ],
+      "tags": [
+        "sleep",
+        "motor",
+        "dissociation",
+        "dreaming"
+      ]
+    },
+    {
+      "id": "CPB-078",
+      "class": "psychiatric-boundary",
+      "title": "Unconscious Incubation & Sudden Insight ('Aha!' Burst)",
+      "finding": "Solutions to insight problems frequently pop into awareness abruptly as complete wholes—accompanied by high subjective certainty and a right anterior superior temporal gamma burst ~300 ms before report—after unconscious processing.",
+      "qualitative_constraint": "Non-conscious parallel computation can converge on complex solutions and cross a discrete threshold into awareness all at once.",
+      "numerical_target": "Localized ~40 Hz gamma-band burst in right anterior superior temporal gyrus ~300 ms prior to insight button press, preceded by right-hemisphere alpha burst.",
+      "citations": [
+        "Jung-Beeman et al. (2004), PLoS Biology",
+        "Kounios & Beeman (2014), Annual Review of Psychology"
+      ],
+      "tags": [
+        "insight",
+        "unconscious",
+        "gamma",
+        "threshold"
+      ]
+    },
+    {
+      "id": "CPB-079",
+      "class": "psychiatric-boundary",
+      "title": "Working Memory Capacity Bottleneck (~3–4 Bound Objects)",
+      "finding": "Active conscious maintenance is sharply limited to ~3–4 discrete bound objects or chunks, yet each bound object can carry multiple integrated features (color + orientation + size) at minimal extra cost.",
+      "qualitative_constraint": "Conscious workspace capacity is constrained by discrete object/slot or resource-interference dynamics where feature binding compresses representational load.",
+      "numerical_target": "Plateau in change-detection capacity K ≈ 3–4 items across visual and verbal domains, with invariant capacity for multi-feature conjunctions.",
+      "citations": [
+        "Luck & Vogel (1997), Nature",
+        "Cowan (2001), Behavioral and Brain Sciences"
+      ],
+      "tags": [
+        "capacity",
+        "binding",
+        "working-memory"
+      ]
+    },
+    {
+      "id": "CPB-080",
+      "class": "psychiatric-boundary",
+      "title": "Semantic Satiation (Fatigue of Meaning Qualia)",
+      "finding": "Rapidly repeating a familiar word for ~15–30 seconds temporarily strips away its conscious semantic meaning, reducing it to a strange, meaningless sequence of sounds.",
+      "qualitative_constraint": "The felt experience of 'meaning' is an active, fatigable relational-network activation rather than an intrinsic static property of sensory symbols.",
+      "numerical_target": "Measurable slowdown (~50–100 ms) in semantic category verification and attenuated N400 ERP semantic-priming amplitude after 20–30 repetitions.",
+      "citations": [
+        "Jakobovits (1962), American Journal of Psychology",
+        "Tian & Huber (2010), Journal of Experimental Psychology: General"
+      ],
+      "tags": [
+        "meaning",
+        "qualia",
+        "adaptation",
+        "language"
+      ]
+    },
+    {
+      "id": "CPB-081",
+      "class": "interoception-sleep",
+      "title": "Heartbeat-Evoked Potentials (HEPs) & Cardiac Gating of Perception",
+      "finding": "The amplitude of neural responses to each heartbeat (HEPs) prior to stimulus onset predicts whether a faint visual or somatosensory stimulus enters conscious awareness, and detection varies across systole vs. diastole.",
+      "qualitative_constraint": "Exteroceptive conscious access is continuously coupled to internal visceral-interoceptive rhythms that anchor the first-person perspective.",
+      "numerical_target": "Higher pre-stimulus HEP amplitude (~300–500 ms post-R-peak) in posterior/insula/vmPFC predicts hit vs. miss on threshold visual trials; reduced tactile sensitivity during cardiac systole.",
+      "citations": [
+        "Park et al. (2014), Nature Neuroscience",
+        "Al et al. (2020), PNAS"
+      ],
+      "tags": [
+        "interoception",
+        "gating",
+        "cardiac",
+        "self-model"
+      ]
+    },
+    {
+      "id": "CPB-082",
+      "class": "interoception-sleep",
+      "title": "Respiratory-Phase Coupling of Perception & Cognition",
+      "finding": "Nasal inhalation entrains oscillatory activity across olfactory, limbic, and cortical networks, systematically modulating sensory detection thresholds, emotional recognition, and memory retrieval across the breath cycle.",
+      "qualitative_constraint": "Breathing acts as a global physiological pacemaker modulating cortical excitability and conscious access—directly relevant to breathwork-induced altered states.",
+      "numerical_target": "Significant phase-locking of perceptual sensitivity and memory recall to nasal inhalation vs. exhalation (~0.2–0.3 Hz respiratory cycle).",
+      "citations": [
+        "Zelano et al. (2016), Journal of Neuroscience",
+        "Kluger et al. (2021), PLoS Biology"
+      ],
+      "tags": [
+        "respiration",
+        "interoception",
+        "oscillations",
+        "gating"
+      ]
+    },
+    {
+      "id": "CPB-083",
+      "class": "interoception-sleep",
+      "title": "White Dreams (Consciousness Without Recallable Dream Content)",
+      "finding": "Upon awakening from sleep, subjects frequently report a definite sense of having been consciously dreaming without being able to recall any specific sensory content ('white dreams'), linked to intermediate posterior hot-zone activity.",
+      "qualitative_constraint": "Separates the presence of conscious experience during sleep from high-resolution content encoding and post-awakening memory retrieval.",
+      "numerical_target": "Posterior hot-zone low-frequency (1–4 Hz) power during white dreams sits intermediate between full dream recall (lowest) and no-experience reports (highest).",
+      "citations": [
+        "Siclari et al. (2017), Nature Neuroscience",
+        "Fazekas et al. (2019), Trends in Cognitive Sciences"
+      ],
+      "tags": [
+        "sleep",
+        "dreaming",
+        "memory",
+        "posterior-hot-zone"
+      ]
+    },
+    {
+      "id": "CPB-084",
+      "class": "interoception-sleep",
+      "title": "Real-Time Two-Way Communication with Lucid REM Dreamers",
+      "finding": "Experienced lucid dreamers in verified REM sleep can perceive novel spoken or tactile questions from experimenters, perform mental arithmetic, and answer accurately in real time via pre-agreed eye movements or facial twitches.",
+      "qualitative_constraint": "Demonstrates that external sensory input, working memory, and volitional communication can be selectively integrated into an ongoing endogenous dream world.",
+      "numerical_target": "18.4% correct real-time responses (vs. 3.2% incorrect) across 158 trials in polysomnographically verified REM sleep across four independent labs.",
+      "citations": [
+        "Konkoly et al. (2021), Current Biology"
+      ],
+      "tags": [
+        "dreaming",
+        "lucid",
+        "rem",
+        "communication"
+      ]
+    },
+    {
+      "id": "CPB-085",
+      "class": "interoception-sleep",
+      "title": "Sensory Substitution (Vision via Tactile & Auditory Arrays)",
+      "finding": "Blind and sighted users trained on camera-to-tongue tactile arrays or soundscape converters develop externalized spatial perception and recruit visual cortex (including VWFA and V5) through non-visual receptors.",
+      "qualitative_constraint": "Sensory qualia are shaped by relational sensorimotor structure and cortical network organization rather than fixed strictly to the peripheral sense organ.",
+      "numerical_target": "Task-specific recruitment of visual cortex (e.g., VWFA for soundscape letters, MT+ for tactile motion) after hours-to-weeks of sensory-substitution training.",
+      "citations": [
+        "Bach-y-Rita et al. (1969), Nature",
+        "Reich et al. (2011), Current Biology"
+      ],
+      "tags": [
+        "qualia",
+        "plasticity",
+        "sensorimotor",
+        "cross-modal"
+      ]
+    },
+    {
+      "id": "CPB-086",
+      "class": "interoception-sleep",
+      "title": "Mirror-Touch Synesthesia & Vicarious Pain Resonance",
+      "finding": "Observing another person being touched or hurt activates overlapping somatosensory/anterior-insula networks, and in ~1.6% of the population (mirror-touch synesthesia) triggers literal felt tactile sensations on the observer's own body.",
+      "qualitative_constraint": "Self–other experiential boundaries depend on active inhibitory gating of shared sensory-mirroring representations.",
+      "numerical_target": "Prevalence ~1.6% for mirror-touch synesthesia; hyperactivation of S1/S2 and anterior insula with measurable interference on self-touch localization.",
+      "citations": [
+        "Banissy & Ward (2007), Nature Neuroscience",
+        "Singer et al. (2004), Science"
+      ],
+      "tags": [
+        "empathy",
+        "self-other",
+        "synesthesia",
+        "embodiment"
+      ]
+    },
+    {
+      "id": "CPB-087",
+      "class": "interoception-sleep",
+      "title": "Conditioned Placebo Autonomic & Dopaminergic Responses",
+      "finding": "Conscious expectations and conditioned therapeutic cues trigger measurable physiological changes—including striatal dopamine release in Parkinson's patients and autonomic/immune modulation—not just subjective report shifts.",
+      "qualitative_constraint": "High-level conscious expectations exert downward causal leverage over neurochemical and physiological state variables.",
+      "numerical_target": "Significant [11C]raclopride PET binding reduction (striatal dopamine release) and objective UPDRS motor improvement under placebo expectation in Parkinson's disease.",
+      "citations": [
+        "de la Fuente-Fernández et al. (2001), Science",
+        "Benedetti et al. (2011), Nature Reviews Neuroscience"
+      ],
+      "tags": [
+        "top-down",
+        "causation",
+        "placebo",
+        "neurochemistry"
+      ]
+    },
+    {
+      "id": "CPB-088",
+      "class": "interoception-sleep",
+      "title": "Sleep-Deprivation Microsleeps & State Instability",
+      "finding": "Under extended sleep deprivation, wakeful consciousness does not simply dim smoothly; it becomes bistable, exhibiting abrupt 1–15 second lapses (microsleeps) interleaved with episodes of near-normal performance.",
+      "qualitative_constraint": "Supports a state-instability / attractor-switching model of conscious wakefulness rather than simple linear resource depletion.",
+      "numerical_target": "Sharp increase in > 500 ms psychomotor vigilance lapses and 1–15 s theta/alpha-dropout microsleeps after 24–48 h of wakefulness.",
+      "citations": [
+        "Doran et al. (2001), Archives Italiennes de Biologie",
+        "Van Dongen et al. (2003), Sleep"
+      ],
+      "tags": [
+        "sleep",
+        "bistability",
+        "attention",
+        "transitions"
+      ]
+    },
+    {
+      "id": "CPB-089",
+      "class": "comparative-architecture",
+      "title": "Non-Neocortical Convergent Cognition (Corvids & Cephalopods)",
+      "finding": "Carrion crows exhibit neural activity in the non-laminar nidopallium caudolaterale that tracks subjective stimulus reports on near-threshold tasks, and cephalopods display flexible, centralized-plus-distributed adaptive behavior without a mammalian neocortex.",
+      "qualitative_constraint": "A minimal theory cannot hard-code mammalian 6-layer neocortex as necessary; its criterion must be architectural/dynamical and substrate-general.",
+      "numerical_target": "Single-unit and population signals in avian NCL differentiating reported vs. unreported near-threshold stimuli on identical physical trials.",
+      "citations": [
+        "Nieder et al. (2020), Science",
+        "Godfrey-Smith (2016), Other Minds"
+      ],
+      "tags": [
+        "comparative",
+        "substrate-independence",
+        "architecture"
+      ]
+    },
+    {
+      "id": "CPB-090",
+      "class": "comparative-architecture",
+      "title": "Feedforward vs. Recurrent Processing Contrast",
+      "finding": "Rapid initial feedforward sweeps (~40–100 ms) support unconscious feature extraction and categorization, whereas conscious perception consistently correlates with sustained local and long-range recurrent/feedback loops (~100–300 ms).",
+      "qualitative_constraint": "Distinguishes purely feedforward input–output mappings from recurrent, closed-loop dynamical systems.",
+      "numerical_target": "Latency separation between feedforward sweep (~40–100 ms) and recurrent feedback correlates of conscious visibility (~100–300 ms).",
+      "citations": [
+        "Lamme & Roelfsema (2000), Trends in Neurosciences",
+        "van Gaal & Lamme (2012), Frontiers in Human Neuroscience"
+      ],
+      "tags": [
+        "recurrence",
+        "architecture",
+        "timescale"
+      ]
+    },
+    {
+      "id": "CPB-091",
+      "class": "comparative-architecture",
+      "title": "Developmental Emergence of Perceptual Ignition",
+      "finding": "Late non-linear event-related responses analogous to adult conscious access markers emerge in human infants by ~5 months of age, initially at substantially longer latencies and sharpening over development.",
+      "qualitative_constraint": "Conscious access dynamics should emerge and scale predictably as network integration, myelination, and recurrent conduction velocity mature.",
+      "numerical_target": "Non-linear late slow-wave divergence to visible vs. masked faces at ~750–900 ms in 5-month-old infants, accelerating toward ~300 ms in adults.",
+      "citations": [
+        "Kouider et al. (2013), Science",
+        "Bayne et al. (2023), Trends in Cognitive Sciences"
+      ],
+      "tags": [
+        "development",
+        "scaling",
+        "timescale"
+      ]
+    },
+    {
+      "id": "CPB-092",
+      "class": "comparative-architecture",
+      "title": "Unihemispheric Slow-Wave Sleep (Cetaceans & Birds)",
+      "finding": "Dolphins, fur seals, and migratory birds exhibit high-amplitude slow-wave sleep in one cerebral hemisphere while the other hemisphere remains desynchronized, awake, and monitoring the environment.",
+      "qualitative_constraint": "Conscious level is not strictly a whole-organism binary; distinct conscious and unconscious regimes can coexist simultaneously in different halves of one brain.",
+      "numerical_target": "Sustained interhemispheric asymmetry in slow-wave (0.5–4 Hz) delta power coupled with unilateral eye closure and contralateral vigilance.",
+      "citations": [
+        "Mukhametov et al. (1977), Brain Research",
+        "Rattenborg et al. (2016), Nature Communications"
+      ],
+      "tags": [
+        "sleep",
+        "comparative",
+        "hemispheres",
+        "level"
+      ]
+    },
+    {
+      "id": "CPB-093",
+      "class": "comparative-architecture",
+      "title": "Criticality & Edge-of-Chaos Scaling Across Conscious States",
+      "finding": "Wakeful conscious cortical dynamics operate close to a dynamical phase transition (edge of chaos / near-critical branching), whereas general anesthesia and deep sleep shift dynamics away from criticality toward subcritical stability and seizures toward supercriticality.",
+      "qualitative_constraint": "Consciousness tracks a narrow dynamical operating regime balancing stability (integration) and sensitivity (differentiation).",
+      "numerical_target": "Near-critical branching ratio (σ ≈ 1) and edge-of-chaos proximity index peaking in wakefulness and psychedelics, dropping in anesthesia/NREM.",
+      "citations": [
+        "Beggs & Plenz (2003), Journal of Neuroscience",
+        "Toker et al. (2022), PNAS"
+      ],
+      "tags": [
+        "criticality",
+        "dynamics",
+        "phase-transition"
+      ]
+    },
+    {
+      "id": "CPB-094",
+      "class": "comparative-architecture",
+      "title": "Adversarial NCC Testing (COGITATE: Posterior Sustained Content vs. Prefrontal Ignition)",
+      "finding": "Multi-lab preregistered adversarial testing of IIT vs. GNWT found sustained stimulus-selective decoding and synchronization in posterior sensory cortex across stimulus duration, while prefrontal ignition at stimulus offset was weaker than predicted by classic GNWT—leaving both pure theories partially challenged.",
+      "qualitative_constraint": "A winning theory must explain both sustained posterior content maintenance during perception and selective prefrontal involvement without over-predicting mandatory offset ignition.",
+      "numerical_target": "Sustained posterior decoding across 0.5–1.5 s stimulus durations with absent/weak predicted prefrontal offset ignition across MEG, fMRI, and iEEG.",
+      "citations": [
+        "Cogitate Consortium et al. (2025), Nature",
+        "Melloni et al. (2023), PLoS ONE"
+      ],
+      "tags": [
+        "ncc",
+        "adversarial",
+        "iit",
+        "gnwt"
+      ]
+    },
+    {
+      "id": "CPB-095",
+      "class": "comparative-architecture",
+      "title": "Insect Attention, Nociceptive Trade-Offs & Play (Miniature Brains)",
+      "finding": "Bumblebees and fruit flies (< 1 million neurons) display selective visual attention, flexible motivational trade-offs (enduring noxious heat to reach higher-value sucrose), and apparent non-instrumental object play.",
+      "qualitative_constraint": "Constrains the minimum architectural scale required for integrated evaluative agency and potential basic sentience.",
+      "numerical_target": "Reproducible dose-dependent trade-off between heated feeder aversion (55°C) and sucrose concentration (10–40%) in bumblebees.",
+      "citations": [
+        "Barron & Klein (2016), PNAS",
+        "Gibbons et al. (2022), PNAS",
+        "Galpayage Dona et al. (2022), Animal Behaviour"
+      ],
+      "tags": [
+        "comparative",
+        "insects",
+        "valence",
+        "minimal-scale"
+      ]
+    },
+    {
+      "id": "CPB-096",
+      "class": "comparative-architecture",
+      "title": "Teleost Fish Nociception & Analgesic Motivational Reversal",
+      "finding": "Following noxious stimulation, teleost fish exhibit prolonged site-rubbing, reduced fear of novel objects, and willingness to pay environmental costs for analgesia—behaviors reversed by morphine.",
+      "qualitative_constraint": "Distinguishes simple spinal/nociceptive reflexes from integrated, centrally modulated aversive states in non-mammalian vertebrates.",
+      "numerical_target": "Significant increase in anomalous lip-rubbing and suppression of feeding/neophobia for > 90 min post-stimulus, significantly attenuated by morphine.",
+      "citations": [
+        "Sneddon et al. (2003), Proceedings of the Royal Society B",
+        "Braithwaite (2010), Do Fish Feel Pain?"
+      ],
+      "tags": [
+        "comparative",
+        "pain",
+        "valence",
+        "vertebrates"
+      ]
+    },
+    {
+      "id": "CPB-097",
+      "class": "comparative-architecture",
+      "title": "Cephalopod Distributed Arm Autonomy vs. Central Integration",
+      "finding": "Roughly two-thirds of an octopus's ~500 million neurons reside in its eight arms, which perform local chemotactile sensing and reaching semi-autonomously while coordinating with a central brain.",
+      "qualitative_constraint": "Challenges strictly centralized, single-executive theories of consciousness; tests whether a single organism can host federated or partially overlapping conscious subsystems.",
+      "numerical_target": "~300–350M peripheral arm neurons vs. ~150–180M central brain neurons, with severed/isolated arms still executing coordinated bend-propagation reaching.",
+      "citations": [
+        "Sumbre et al. (2001), Science",
+        "Godfrey-Smith (2020), Metazoa"
+      ],
+      "tags": [
+        "comparative",
+        "distributed",
+        "unity",
+        "architecture"
+      ]
+    },
+    {
+      "id": "CPB-098",
+      "class": "comparative-architecture",
+      "title": "Childhood Hemispherectomy (Whole-Hemisphere Plasticity)",
+      "finding": "Surgical removal of an entire cerebral hemisphere in early childhood leaves a single unified conscious mind with remarkably preserved language, intelligence, and strengthened intra-hemispheric functional connectivity.",
+      "qualitative_constraint": "Conscious unity and high-level cognition are deeply resilient to halving cortical mass if remaining recurrent networks can reorganize.",
+      "numerical_target": "Preserved full-scale cognitive function and elevated intra-hemispheric resting-state connectivity across canonical networks in adult hemispherectomy survivors.",
+      "citations": [
+        "Kliemann et al. (2019), Cell Reports",
+        "Borgstein & Grootendorst (2002), Lancet"
+      ],
+      "tags": [
+        "plasticity",
+        "unity",
+        "lesion",
+        "architecture"
+      ]
+    },
+    {
+      "id": "CPB-099",
+      "class": "comparative-architecture",
+      "title": "Intracortical Microstimulation (ICMS) Evoking Direct Qualia",
+      "finding": "Direct electrical microstimulation of primary somatosensory (S1) or visual (V1) cortex evokes localized, graded tactile sensations or visual phosphenes that subjects discriminate identically to natural peripheral stimuli.",
+      "qualitative_constraint": "Establishes causal sufficiency of targeted cortical spatiotemporal patterns to generate specific sensory qualia without peripheral receptor activation.",
+      "numerical_target": "Psychophysical flutter-frequency discrimination thresholds under direct S1 ICMS matching natural mechanical fingertip vibration (~10–30 Hz).",
+      "citations": [
+        "Romo et al. (1998), Nature",
+        "Flesher et al. (2016), Science Translational Medicine"
+      ],
+      "tags": [
+        "causation",
+        "qualia",
+        "stimulation",
+        "bci"
+      ]
+    },
+    {
+      "id": "CPB-100",
+      "class": "comparative-architecture",
+      "title": "Cortical Organoids & Closed-Loop In Vitro Cultures",
+      "finding": "Human cortical organoids spontaneously develop nested oscillatory waves resembling preterm infant EEG, while closed-loop cortical cultures on multielectrode arrays adapt to structured sensory-motor feedback.",
+      "qualitative_constraint": "Provides a real-world boundary test case forcing any theory of consciousness to make a principled, quantitative call on when an isolated or embodied neural substrate crosses from zero to non-zero experience.",
+      "numerical_target": "Emergence of phase-amplitude-coupled nested oscillations in 6–10 month cortical organoids; statistically significant rally-length adaptation in closed-loop cultures.",
+      "citations": [
+        "Trujillo et al. (2019), Cell Stem Cell",
+        "Kagan et al. (2022), Neuron"
+      ],
+      "tags": [
+        "organoids",
+        "boundary-case",
+        "substrate",
+        "oscillations"
+      ]
+    }
+  ]
+}
